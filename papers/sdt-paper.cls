@@ -125,7 +125,7 @@
 
 % Citations: author-year, formatted by ACL's style, with each title linked to its DOI. Entries are list items, with a
 % hanging indent of the one indent.
-\RequirePackage[round]{natbib}
+\RequirePackage[round,sort]{natbib}
 \bibliographystyle{acl_natbib}
 \setlength\bibsep{4.86pt plus 1.15pt minus 1.15pt}
 \setlength\bibhang{16.18pt}
