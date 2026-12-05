@@ -72,7 +72,7 @@ A notebook is read once, top to bottom, by someone who has not seen the work. 03
 
 ## Papers
 
-`papers/` holds the shared design (`sdt-paper.cls`, `sdt.mplstyle`), references (`refs.bib`, `acl_natbib.bst`) and
+`papers/` holds the shared design (`salt-paper.cls`, `salt.mplstyle`), references (`refs.bib`, `acl_natbib.bst`) and
 `render`, plus one folder per paper, such as `papers/realtime-benchmark/`, with its text `<name>.tex` and `inputs.py`.
 `inputs.py` writes every quoted number, as `\R{key}` (an unknown key stops the build), and every figure to `build/`. It
 reads only files tracked by git, and stops on any other, so a paper builds from a clone. An analysis that needs the
@@ -80,7 +80,7 @@ microdata or the twin probabilities runs as an experiment that saves aggregates 
 pdflatex, because arXiv has no LuaLaTeX. Every `refs.bib` entry comes from its DOI (`curl -LH "Accept:
 application/x-bibtex" https://doi.org/<doi>`) or arXiv record, never from memory. A table or figure spans the text width
 (a table with `tabular*`) or the text width over the golden ratio, with a caption of the same width. A figure loads
-`sdt.mplstyle`, where color C0 is the twins and C1 the simple models.
+`salt.mplstyle`, where color C0 is the twins and C1 the simple models.
 
 `papers/render <name> [--watch]` builds a draft in `build/` (ignored), stamped with its date and commit. Readers see
 only releases, named by date and made when a number, claim or figure changes or a version is posted to SSRN or arXiv:
@@ -97,12 +97,12 @@ Rerun at its tag in the recorded environment, a release rebuilds byte for byte.
 
 ## Code
 
-`src/sdt/` holds shared modules and one package per study. The shared modules (`paths.py`, `experiment.py`, `data/`,
+`src/salt/` holds shared modules and one package per study. The shared modules (`paths.py`, `experiment.py`, `data/`,
 `features.py`, `models.py`, `tune.py`, `twin/`) hold what every study uses, and they never import a study's package. A
 study's package (`mvp/`, `realtime/`, listed in `experiment.STUDIES`) holds every choice of its preregistration, such
 as its windows, candidates and tests, and it never imports another study's package. A command that runs for a study
 writes to `experiments/<study>/`, so either its module or its arguments name the study. The tests of each module sit at
-the matching path in `tests/` (`tests/twin/test_run.py` for `src/sdt/twin/run.py`), and `tests/test_layout.py` checks
+the matching path in `tests/` (`tests/twin/test_run.py` for `src/salt/twin/run.py`), and `tests/test_layout.py` checks
 the import rules.
 
 ## Experiments

@@ -5,10 +5,10 @@ import pandas as pd
 import pytest
 
 from raw_rows import BASE
-from sdt.data.clean import CLASSES, OUTCOMES, clean, load_raw
-from sdt.features import FEATURE_SETS
-from sdt.paths import RAW_CSV
-from sdt.twin.prompts import ATTRIBUTES, OPTIONS, messages, system_message, user_message
+from salt.data.clean import CLASSES, OUTCOMES, clean, load_raw
+from salt.features import FEATURE_SETS
+from salt.paths import RAW_CSV
+from salt.twin.prompts import ATTRIBUTES, OPTIONS, messages, system_message, user_message
 
 STATE = dict(cpi=3.0, cpi_d1y=-0.3, unrate=4.1, unrate_d1y=0.5, gdp=2.9, gdp_d1y=1.2, effr=5.33, effr_d1y=0.25,
              pres_R=0, winner_R=1)

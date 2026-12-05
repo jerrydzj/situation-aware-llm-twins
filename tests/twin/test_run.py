@@ -4,9 +4,9 @@ import pytest
 
 pytest.importorskip('torch')
 
-from sdt.data.clean import OUT_PATH, OUTCOMES
-from sdt.features import FEATURE_SETS, state_table
-from sdt.twin.run import SCENARIOS, Runner, interview_blocks, parse_months, rerun_sample
+from salt.data.clean import OUT_PATH, OUTCOMES
+from salt.features import FEATURE_SETS, state_table
+from salt.twin.run import SCENARIOS, Runner, interview_blocks, parse_months, rerun_sample
 
 FIRST_WEB_MONTHS = (202404, 202405, 202406, 202407)
 

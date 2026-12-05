@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from sdt.data.clean import OUT_PATH
+from salt.data.clean import OUT_PATH
 
 
 @pytest.fixture(scope='session')

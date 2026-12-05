@@ -28,15 +28,15 @@ import pandas as pd                                                             
 from matplotlib.ticker import FuncFormatter, MultipleLocator                    # noqa: E402
 from scipy import stats as st                                                   # noqa: E402
 
-from sdt.data import state                                                      # noqa: E402
-from sdt.realtime import RUNS, stats                                            # noqa: E402
-from sdt.realtime import months as M                                            # noqa: E402
-from sdt.twin import prompts                                                    # noqa: E402
+from salt.data import state                                                      # noqa: E402
+from salt.realtime import RUNS, stats                                            # noqa: E402
+from salt.realtime import months as M                                            # noqa: E402
+from salt.twin import prompts                                                    # noqa: E402
 
 RUN = RUNS / '2026-11-22-benchmark'
 BUILD = Path(__file__).parent / 'build'
 
-STYLE = Path(__file__).parents[1] / 'sdt.mplstyle'                              # shared by every paper
+STYLE = Path(__file__).parents[1] / 'salt.mplstyle'                              # shared by every paper
 
 PERSISTENCE = 'smooth/-/a1.0'   # exponential smoothing with alpha = 1: the latest available shares
 TRANSITION = [202412, 202501]   # the data ends of the simple picks that failed at the change of president
@@ -114,9 +114,9 @@ def test_values(name, r):
 def numbers_tex(values):
     lines = [f'% Written by inputs.py from {RUN.relative_to(RUNS.parent.parent)}. Do not edit.',
              r'\makeatletter',
-             r'\newcommand\R[1]{\ifcsname sdt@R@#1\endcsname\csname sdt@R@#1\endcsname'
+             r'\newcommand\R[1]{\ifcsname salt@R@#1\endcsname\csname salt@R@#1\endcsname'
              r'\else\PackageError{numbers}{No result named #1}{Add it to inputs.py.}\fi}']
-    lines += [rf'\@namedef{{sdt@R@{key}}}{{{value}}}' for key, value in values.items()]
+    lines += [rf'\@namedef{{salt@R@{key}}}{{{value}}}' for key, value in values.items()]
     return '\n'.join(lines + [r'\makeatother', ''])
 
 
@@ -458,7 +458,8 @@ def prompt_tex():
 def environment():
     """The Python version, the version of every package this script has loaded, and the TeX Live snapshot."""
     names = packages_distributions()
-    loaded = {dist for module in set(sys.modules) - STARTUP for dist in names.get(module.split('.')[0], [])} - {'sdt'}
+    loaded = {dist for module in set(sys.modules) - STARTUP for dist in names.get(module.split('.')[0], [])}
+    loaded -= {'situation-aware-llm-twins'}                                       # this repository's own package
     folder = Path(__file__).parent
     lines = [f'# Written by papers/{folder.name}/inputs.py: the environment that built {folder.name}.pdf. The packages',
              f'# are those that inputs.py loads; `uv pip install -r papers/{folder.name}/environment.txt` installs them.',

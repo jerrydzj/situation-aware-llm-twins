@@ -2,10 +2,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from sdt.data.clean import CLASSES, OUT_PATH
-from sdt.features import state_table
-from sdt.realtime.months import between
-from sdt.realtime.two_stage import (NotConverged, StageOne, fit_ridge, predict_ridge, probabilities, respondent_terms,
+from salt.data.clean import CLASSES, OUT_PATH
+from salt.features import state_table
+from salt.realtime.months import between
+from salt.realtime.two_stage import (NotConverged, StageOne, fit_ridge, predict_ridge, probabilities, respondent_terms,
                                     stage_two)
 
 C_GRID = [0.01, 1.0, np.inf]

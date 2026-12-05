@@ -14,11 +14,11 @@ mode=${2:-}
 shared=$(cd "$(dirname "$0")" && pwd)
 cd "$shared/$name"
 python=../../.venv/bin/python
-releases=github.com/jerrydzj/state-dependent-twins/releases
+releases=github.com/jerrydzj/situation-aware-llm-twins/releases
 
 # The paper's uncommitted sources: changes in its folder or the shared files, and changed run outputs
 uncommitted() {
-  git status --porcelain -- . ../sdt-paper.cls ../acl_natbib.bst ../refs.bib ../render \
+  git status --porcelain -- . ../salt-paper.cls ../acl_natbib.bst ../refs.bib ../render \
     ":(exclude)$name.pdf" ":(exclude)environment.txt"
   git status --porcelain --untracked-files=no -- ../../experiments
 }
@@ -40,7 +40,7 @@ else
   line="Draft of $(long_date "$(date +%F)"), commit $(git rev-parse --short HEAD)"
   [[ -z $(uncommitted) ]] || line+=" with uncommitted changes"
 fi
-printf '\\newcommand\\sdtversion{%s}\n' "$line" > build/version.tex
+printf '\\newcommand\\saltversion{%s}\n' "$line" > build/version.tex
 "$python" inputs.py
 
 # The shared files are found in papers/. Dates and the file ID are left out of the PDF, so the same inputs give the
@@ -62,7 +62,7 @@ cp build/environment.txt environment.txt
 # arXiv runs plain pdflatex on the bundle, so compile it the same way in a clean folder
 rm -rf build/arxiv build/arxiv-check build/arxiv.tar.gz
 mkdir -p build/arxiv/build build/arxiv-check
-cp "$name.tex" "build/$name.bbl" ../sdt-paper.cls ../acl_natbib.bst build/arxiv/
+cp "$name.tex" "build/$name.bbl" ../salt-paper.cls ../acl_natbib.bst build/arxiv/
 cp build/numbers.tex build/version.tex build/*.pgf build/arxiv/build/
 tar -czf build/arxiv.tar.gz -C build/arxiv .
 tar -xzf build/arxiv.tar.gz -C build/arxiv-check

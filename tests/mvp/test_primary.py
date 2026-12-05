@@ -3,9 +3,9 @@ import pandas as pd
 import pytest
 from scipy.stats import spearmanr
 
-from sdt.data.clean import CLASSES, OUT_PATH
-from sdt.mvp.primary import dissimilarity, outcome, primary_test, spearman, state_dissimilarity
-from sdt.mvp.score import score_predictions
+from salt.data.clean import CLASSES, OUT_PATH
+from salt.mvp.primary import dissimilarity, outcome, primary_test, spearman, state_dissimilarity
+from salt.mvp.score import score_predictions
 
 MONTHS = [202410, 202411, 202412, 202501, 202502]                         # crosses a year
 

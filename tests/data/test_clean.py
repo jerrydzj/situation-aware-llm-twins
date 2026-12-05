@@ -3,8 +3,8 @@ import pandas as pd
 import pytest
 
 from raw_rows import BASE
-from sdt.data.clean import RAW_COLUMNS, clean, load_raw
-from sdt.paths import RAW_CSV
+from salt.data.clean import RAW_COLUMNS, clean, load_raw
+from salt.paths import RAW_CSV
 
 
 def one(**cells):

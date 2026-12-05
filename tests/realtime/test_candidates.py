@@ -1,4 +1,4 @@
-from sdt.realtime.candidates import Settings, table
+from salt.realtime.candidates import Settings, table
 
 
 def test_the_plan_s_92_candidates_in_its_order():

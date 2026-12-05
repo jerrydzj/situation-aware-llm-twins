@@ -5,16 +5,16 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from sdt.data.clean import CLASSES, OUT_PATH, OUTCOMES
-from sdt.experiment import sha256
-from sdt.features import FEATURE_SETS
-from sdt.mvp.primary import COMPARATORS, TWIN
-from sdt.mvp.supervised import score_run
-from sdt.mvp.twin_calibration import postprocess
-from sdt.mvp.twin_score import run
-from sdt.mvp.windows import split
-from sdt.paths import RAW_CSV
-from sdt.twin.prompts import RAW
+from salt.data.clean import CLASSES, OUT_PATH, OUTCOMES
+from salt.experiment import sha256
+from salt.features import FEATURE_SETS
+from salt.mvp.primary import COMPARATORS, TWIN
+from salt.mvp.supervised import score_run
+from salt.mvp.twin_calibration import postprocess
+from salt.mvp.twin_score import run
+from salt.mvp.windows import split
+from salt.paths import RAW_CSV
+from salt.twin.prompts import RAW
 
 
 @pytest.fixture(scope='module')
@@ -102,7 +102,7 @@ def test_run_stops_if_supervised_scores_do_not_reproduce(sources, tmp_path):
 
 
 def test_run_checks_the_calibration_only_if_the_twin_run_wrote_one(sources, tmp_path):
-    # Twin runs from sdt.twin.run write raw probabilities only, so their scores rest on the recomputed calibration
+    # Twin runs from salt.twin.run write raw probabilities only, so their scores rest on the recomputed calibration
     df, root = sources
     copy = tmp_path / 'sources'
     shutil.copytree(root, copy)

@@ -2,8 +2,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from sdt.realtime.candidates import Settings
-from sdt.realtime.simple import decayed, smoothing
+from salt.realtime.candidates import Settings
+from salt.realtime.simple import decayed, smoothing
 
 
 def test_decay_halves_the_weight_every_half_life():

@@ -6,7 +6,7 @@ The microdata come from the University of Michigan Surveys of Consumers data sit
 (the Cross-Section Archive, `/sda.php`), downloaded with all 118 variables as a CSV file with its codebook and setup
 files. They are not in git: the site's usage agreement (https://data.sca.isr.umich.edu/agreement.php) licenses the data
 CC BY-NC-ND for research use, without the right to redistribute. The code reads `data.csv`; download it into this folder
-to run it. The realtime run's reproduction check (`src/sdt/realtime/run.py`, `PREVIOUS_DATA`) also reads the
+to run it. The realtime run's reproduction check (`src/salt/realtime/run.py`, `PREVIOUS_DATA`) also reads the
 2026-10-15 release as `data-2026-10-15.csv`.
 
 The archive grows as months are released, and it occasionally revises past months (see `Data Updates and
@@ -38,7 +38,7 @@ Of the interviews in both releases, the 2026-11-21 release changes five values: 
 `HOMEAMT` for 1 interview of August 2024 (with `HOMEOPEN`, which is not among the 118 variables), and `NUMADT` for 3 web
 interviews of August to October 2024, which were blank and now hold 7. The archive revised the `NUMADT` values "to
 correctly reflect internal topcoding", and its codebook now labels 5 as "5 or more", with valid codes 1 to 5 and
-missing codes from 9. So the cleaning (`src/sdt/data/clean.py`) reads 6 and 7 as 5 or more and keeps 8 missing, as
+missing codes from 9. So the cleaning (`src/salt/data/clean.py`) reads 6 and 7 as 5 or more and keeps 8 missing, as
 before. This reading departs from `prereg/realtime-benchmark`, whose cleaning raised on 7, and the realtime report lists
 it.
 
@@ -55,7 +55,7 @@ Documentation PDFs from the same site, downloaded on 2026-10-15 unless stated:
 - `Phone Questionnaire.pdf`, `Web Questionnaire.pdf`: the site keeps only the current version of each, with no history.
   The phone file is the 2015 core questionnaire (PDF modified 2024-02-29). The web file was created 2024-08-20; the site
   replaced it later on 2026-10-15 with a version that adds a licence page, and the twin prompts' wording
-  (`src/sdt/twin/prompts.py`) is identical in both
+  (`src/salt/twin/prompts.py`) is identical in both
 - `Time Series Codebook.pdf`, `Index Calculation.pdf`, `Procedure to Estimate Price Expectations.pdf`
 - `Release and Interview Dates.pdf`, `Historical Prelim:Final Release Dates.pdf`
 - `Data Updates and Revisions.pdf`: downloaded on 2026-11-21 (https://data.sca.isr.umich.edu/fetchdoc.php?docid=80741);
@@ -77,5 +77,5 @@ Copyright © 1946–2026 The Regents of the University of Michigan.
 
 | File | Built by | Contents |
 |---|---|---|
-| `clean.parquet` | `python -m sdt.data.clean` | The columns the studies use, cleaned as described in section 1 of `notebooks/03_mvp_first_run.ipynb`, Feb 2017 on |
-| `state.csv` | `python -m sdt.data.state` | The 10 state variables per survey month, with each month's cutoff and source observations (for inspection; models call `state.build`) |
+| `clean.parquet` | `python -m salt.data.clean` | The columns the studies use, cleaned as described in section 1 of `notebooks/03_mvp_first_run.ipynb`, Feb 2017 on |
+| `state.csv` | `python -m salt.data.state` | The 10 state variables per survey month, with each month's cutoff and source observations (for inspection; models call `state.build`) |

@@ -1,8 +1,8 @@
 import pandas as pd
 import pytest
 
-from sdt.realtime.months import add, targets
-from sdt.realtime.procedure import differences, picks
+from salt.realtime.months import add, targets
+from salt.realtime.procedure import differences, picks
 
 LAST = 202409
 

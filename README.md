@@ -1,4 +1,4 @@
-# State-dependent twins
+# Situation-aware LLM twins
 
 [![Preregistered on OSF](https://img.shields.io/badge/preregistered-OSF.IO%2FAHGKW-blue)](https://osf.io/ahgkw)
 
@@ -73,8 +73,8 @@ survey.
 - `docs/prereg/` holds [the plan](docs/prereg/mvp-twin.md), frozen by the git tag `prereg/mvp-twin` and registered on
   OSF, and the plan of a second study, [a real-time benchmark](docs/prereg/realtime-benchmark.md) of the twins against
   simple models, frozen by `prereg/realtime-benchmark` and registered at https://osf.io/gh42n.
-- `src/sdt/` holds the code: shared modules for the data, features, models and twins, and one package per study,
-  `sdt.mvp` and `sdt.realtime`. Each module's docstring says how to run it.
+- `src/salt/` holds the code: shared modules for the data, features, models and twins, and one package per study,
+  `salt.mvp` and `salt.realtime`. Each module's docstring says how to run it.
 - `experiments/` holds one folder per run, never changed afterwards. Its `run.json` records the commit, the SHA-256 of
   the microdata and the package versions, and `experiments/mvp/2026-11-05-twin-prereg-scores/` holds the scores reported
   above.
@@ -88,13 +88,13 @@ survey.
    `data/README.md`.
    The archive revises past months, so a download today is a later release, which the scoring commands refuse.
 2. **Install the package** with `uv venv --python 3.14 .venv` and `uv pip install -e '.[dev,twin]'`, then build the
-   clean table with `.venv/bin/python -m sdt.data.clean`.
-3. **Run the models:** `.venv/bin/python -m sdt.mvp.supervised <description>` fits the supervised models, and
-   `.venv/bin/python -m sdt.twin.run mvp <description> --months 202404-202407,202408-202602` runs the twins. The twin
+   clean table with `.venv/bin/python -m salt.data.clean`.
+3. **Run the models:** `.venv/bin/python -m salt.mvp.supervised <description>` fits the supervised models, and
+   `.venv/bin/python -m salt.twin.run mvp <description> --months 202404-202407,202408-202602` runs the twins. The twin
    run needs access to Llama 3.1 on Hugging Face and took about 11 GPU-hours, and `scripts/gpu_setup.sh` prepares a
    GPU machine for it.
 4. **Score both runs** from Python with
-   `sdt.mvp.twin_score.run('<description>', twins='<folder>', supervised='<folder>')`, naming the two folders that
+   `salt.mvp.twin_score.run('<description>', twins='<folder>', supervised='<folder>')`, naming the two folders that
    step 3 wrote in `experiments/mvp/`.
 
 ## Licence and attribution

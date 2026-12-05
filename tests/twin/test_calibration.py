@@ -2,9 +2,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from sdt.data.clean import CLASSES
-from sdt.twin.calibration import apply_calibration, class_probs, fit_calibration, to_classes
-from sdt.twin.prompts import RAW
+from salt.data.clean import CLASSES
+from salt.twin.calibration import apply_calibration, class_probs, fit_calibration, to_classes
+from salt.twin.prompts import RAW
 
 
 def test_to_classes_maps_options_in_form_order():

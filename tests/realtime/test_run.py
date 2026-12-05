@@ -5,12 +5,12 @@ import pandas as pd
 import pytest
 
 from realtime_inputs import TINY, random_raw
-from sdt.data.clean import OUTCOMES
-from sdt.experiment import sha256
-from sdt.realtime import run as realtime
-from sdt.realtime.candidates import Settings, table
-from sdt.realtime.months import between, data_ends, targets
-from sdt.realtime.run import (Context, analyse, assemble, base_probabilities, changed_interviews, check_answers,
+from salt.data.clean import OUTCOMES
+from salt.experiment import sha256
+from salt.realtime import run as realtime
+from salt.realtime.candidates import Settings, table
+from salt.realtime.months import between, data_ends, targets
+from salt.realtime.run import (Context, analyse, assemble, base_probabilities, changed_interviews, check_answers,
                               check_reproduction, execute_all, twin_inputs, unit_results)
 
 
@@ -109,7 +109,7 @@ def test_run_writes_every_output(fitted, tmp_path, monkeypatch):
 
 
 def test_failed_fits_leave_their_candidates_without_a_fit(to_july_2024, monkeypatch):
-    from sdt.realtime import twins, two_stage
+    from salt.realtime import twins, two_stage
 
     def no_maximum(*args, **kwargs):
         raise RuntimeError('calibration did not converge')

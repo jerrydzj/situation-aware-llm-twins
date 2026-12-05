@@ -7,16 +7,16 @@ from pathlib import Path
 
 import pytest
 
-from sdt.experiment import STUDIES
+from salt.experiment import STUDIES
 
-SRC = Path(__file__).resolve().parents[1] / 'src' / 'sdt'
+SRC = Path(__file__).resolve().parents[1] / 'src' / 'salt'
 SHARED_PACKAGES = {'data', 'twin'}
 MODULES = sorted(SRC.rglob('*.py'))
 
 
 def imported(path):
-    """Every sdt module or name that `path` imports, as dotted names (`from sdt import features` gives
-    sdt.features). Raise on a relative import, which the codebase does not use and this check would miss."""
+    """Every salt module or name that `path` imports, as dotted names (`from salt import features` gives
+    salt.features). Raise on a relative import, which the codebase does not use and this check would miss."""
     names = set()
     for node in ast.walk(ast.parse(path.read_text())):
         if isinstance(node, ast.Import):
@@ -25,7 +25,7 @@ def imported(path):
             if node.level:
                 raise AssertionError(f'{path.name}:{node.lineno}: relative import; use an absolute one')
             names |= {node.module} | {f'{node.module}.{a.name}' for a in node.names}
-    return {n for n in names if n.split('.')[0] == 'sdt'}
+    return {n for n in names if n.split('.')[0] == 'salt'}
 
 
 def test_every_package_is_shared_or_a_study():
@@ -55,9 +55,9 @@ sys.meta_path.insert(0, Block())
 
 def test_calibration_and_scoring_import_without_pytorch():
     # A fresh interpreter in which importing torch or transformers fails, as on a machine without the `twin` extra
-    code = BLOCK_PYTORCH + ('import sdt.features, sdt.twin.calibration, sdt.mvp.twin_calibration, sdt.mvp.twin_score, '
-                            'sdt.realtime.run')
+    code = BLOCK_PYTORCH + ('import salt.features, salt.twin.calibration, salt.mvp.twin_calibration, salt.mvp.twin_score, '
+                            'salt.realtime.run')
     result = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
-    blocked = subprocess.run([sys.executable, '-c', BLOCK_PYTORCH + 'import sdt.twin.readout'], capture_output=True)
+    blocked = subprocess.run([sys.executable, '-c', BLOCK_PYTORCH + 'import salt.twin.readout'], capture_output=True)
     assert blocked.returncode != 0                                           # the block works

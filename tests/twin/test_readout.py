@@ -7,10 +7,10 @@ import pytest
 pytest.importorskip('torch')
 
 from raw_rows import BASE
-from sdt.data.clean import clean
-from sdt.twin import readout
-from sdt.twin.prompts import RAW, messages
-from sdt.twin.readout import MODELS, option_probs, option_tokens, render
+from salt.data.clean import clean
+from salt.twin import readout
+from salt.twin.prompts import RAW, messages
+from salt.twin.readout import MODELS, option_probs, option_tokens, render
 
 SMALL = 'meta-llama/Llama-3.2-1B-Instruct'
 CHAT = [{'role': 'system', 'content': 'You are a survey respondent.'}, {'role': 'user', 'content': 'Pick 1, 2 or 3.'}]

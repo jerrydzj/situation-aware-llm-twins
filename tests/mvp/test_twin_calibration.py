@@ -4,17 +4,17 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from sdt.data.clean import CLASSES, OUT_PATH, OUTCOMES
-from sdt.experiment import sha256
-from sdt.mvp import twin_calibration
-from sdt.mvp.twin_calibration import calibration_cv, postprocess
-from sdt.twin.prompts import RAW
+from salt.data.clean import CLASSES, OUT_PATH, OUTCOMES
+from salt.experiment import sha256
+from salt.mvp import twin_calibration
+from salt.mvp.twin_calibration import calibration_cv, postprocess
+from salt.twin.prompts import RAW
 
 BLOCKS = [(202404, 202407), (202408, 202602)]
 
 
 def interview_blocks(df, blocks, limit=None):
-    """The web interviews of each block of months, as sdt.twin.run selects them (that module needs PyTorch)."""
+    """The web interviews of each block of months, as salt.twin.run selects them (that module needs PyTorch)."""
     out = {f'{a}-{b}': df[(df.web == 1) & df.YYYYMM.between(a, b)] for a, b in blocks}
     return {k: d.head(limit) if limit else d for k, d in out.items()}
 

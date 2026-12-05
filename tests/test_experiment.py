@@ -1,6 +1,6 @@
 import os
 
-from sdt.experiment import available_cpus
+from salt.experiment import available_cpus
 
 
 def test_available_cpus_is_at_most_the_cpus_the_process_may_run_on():

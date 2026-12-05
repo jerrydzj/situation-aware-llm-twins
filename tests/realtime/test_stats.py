@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from sdt.realtime.stats import (bandwidth, block_draws, breakeven, curve_analysis, daniell_variance, diebold_mariano,
+from salt.realtime.stats import (bandwidth, block_draws, breakeven, curve_analysis, daniell_variance, diebold_mariano,
                                 outcome)
 
 

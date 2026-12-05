@@ -2,10 +2,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from sdt.data.clean import CLASSES
-from sdt.features import mnl_features
-from sdt.models import Ridge, gb, mnl
-from sdt.tune import N_FOLDS, folds, month_folds, tune, tune_ridge
+from salt.data.clean import CLASSES
+from salt.features import mnl_features
+from salt.models import Ridge, gb, mnl
+from salt.tune import N_FOLDS, folds, month_folds, tune, tune_ridge
 
 TRAIN_END = 202407
 

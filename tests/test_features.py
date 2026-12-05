@@ -4,13 +4,13 @@ import pytest
 from sklearn.ensemble import HistGradientBoostingClassifier
 
 from raw_rows import BASE
-from sdt import features
-from sdt.data.clean import clean, load_raw
-from sdt.data.state import MACRO, POLITICS, VARIABLES
-from sdt.features import (ENCODERS, FEATURE_SETS, MNL_LEVELS, NEVER_MISSING, PARTY_X_PRESIDENT,
+from salt import features
+from salt.data.clean import clean, load_raw
+from salt.data.state import MACRO, POLITICS, VARIABLES
+from salt.features import (ENCODERS, FEATURE_SETS, MNL_LEVELS, NEVER_MISSING, PARTY_X_PRESIDENT,
                           gb_demographics_macro_politics_features, gb_features,
                           mnl_demographics_macro_politics_features, mnl_features)
-from sdt.paths import RAW_CSV
+from salt.paths import RAW_CSV
 
 MNL_COLUMNS = sum(len(lv) - 1 + (c not in NEVER_MISSING) for c, (lv, _) in MNL_LEVELS.items()) + 2  # + INVEST, web
 

@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from sdt.realtime.loss import ITEMS, actual, floors, losses
+from salt.realtime.loss import ITEMS, actual, floors, losses
 
 
 def toy_table():

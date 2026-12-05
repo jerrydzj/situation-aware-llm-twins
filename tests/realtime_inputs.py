@@ -2,9 +2,9 @@
 import numpy as np
 import pandas as pd
 
-from sdt.data.clean import OUTCOMES
-from sdt.features import FEATURE_SETS
-from sdt.twin.prompts import RAW
+from salt.data.clean import OUTCOMES
+from salt.features import FEATURE_SETS
+from salt.twin.prompts import RAW
 
 TINY = dict(ks=(1, None), alphas=(1.0, 0.5), half_lives=(None,), ridge_C=(1.0,),
             gb_grid=({'max_leaf_nodes': 4, 'min_samples_leaf': 20},), gb_max_trees=5, stage1_C=(1.0,),

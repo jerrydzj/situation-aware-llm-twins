@@ -1,4 +1,4 @@
-from sdt.realtime.months import (add, between, data_ends, index, month, targets, tuning_end, validation_months)
+from salt.realtime.months import (add, between, data_ends, index, month, targets, tuning_end, validation_months)
 
 
 def test_month_arithmetic():

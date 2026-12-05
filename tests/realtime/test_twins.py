@@ -2,9 +2,9 @@ import numpy as np
 import pytest
 
 from realtime_inputs import TINY, random_raw
-from sdt.realtime.candidates import Settings
-from sdt.realtime.run import Context, twin_inputs
-from sdt.realtime.twins import fit_forecast
+from salt.realtime.candidates import Settings
+from salt.realtime.run import Context, twin_inputs
+from salt.realtime.twins import fit_forecast
 
 
 @pytest.fixture(scope='module')

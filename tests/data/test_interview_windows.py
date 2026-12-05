@@ -1,6 +1,6 @@
 import pandas as pd
 
-from sdt.paths import DATA
+from salt.paths import DATA
 
 
 def test_interview_windows_are_ordered():
