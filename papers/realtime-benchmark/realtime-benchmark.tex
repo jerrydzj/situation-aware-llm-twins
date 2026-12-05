@@ -1,6 +1,6 @@
 \documentclass{sdt-paper}
 
-\title{A real-time benchmark of LLM twins against simple models}
+\title{Comparing LLM Twins with Simple Models in Real-Time Forecasting}
 \author{Jerry Ding}
 
 \input{build/numbers}
@@ -8,49 +8,151 @@
 \begin{document}
 \maketitle
 
-\section{Plan and deviations}
+\begin{abstract}
+LLM twins, language models given people's attributes and asked how those people would answer survey questions, are typically evaluated on outcomes that depend mainly on the intrinsic attributes of the respondents. Many outcomes also depend on external conditions, and a main use of twins for such outcomes is forecasting. Like any new forecasting method, twins should be judged against simple models, yet few studies make this comparison, and almost none in real time. We test whether twins and simple models differ in accuracy when forecasting monthly answer distributions from the University of Michigan Surveys of Consumers in real time. For each evaluation month, we select the best candidate model from each method, fit them, and forecast. To keep these forecasts in real time, we use each month's external conditions as published by the day before its interview window opens, fit every model only on previous survey answers up to a publication lag before the month it forecasts, and use Llama~3.1 8B Instruct, trained only on data from before the first evaluation month. At a lag of two months, neither method was shown more accurate over the \R{primary.T} evaluation months, although the twins' mean loss was \R{primary.rel} lower. Neither method beat the naïve forecast. The twins' relative accuracy rose with the lag, without statistical significance. Both the twins' lower mean loss and the rise in their relative accuracy can be almost entirely attributed to two simple model picks that applied a confounded estimate of the effect of the president's party. With the standard error observed here, the test detects a true difference with 80\% probability if it is at least \R{mde.rel} of the simple model pick's mean loss.
 
-This paper reports the primary test and the secondary analysis of the preregistered real-time benchmark of LLM twins
-against simple models. The plan, \path{docs/prereg/realtime-benchmark.md}, is frozen by the git tag
-\path{prereg/realtime-benchmark} and registered at \url{https://osf.io/gh42n}. It defines the forecast task, the
-candidates, the procedure and every statistic below. The primary test is the test of \citet{diebold1995}, with the
-fixed-smoothing variance of \citet{coroneo2020}. The statistics come from the run \R{run}, which computed them once from
-the twin probabilities of \R{twins}.
+\end{abstract}
 
-The run departs in one respect from the code that the tag froze. The data release it uses, downloaded on 2026-11-21,
-holds the code 7 for \texttt{NUMADT} in 3 web interviews of August to October 2024, a code that the cleaning at the
-tag did not accept. The cleaning at the run's commit reads it as 5 or more (commit \texttt{c2fe1ec};
-\path{data/README.md}).
+\section{Introduction}
 
-\section{Primary test}
+An LLM twin is a language model given a person's or a group's attributes and asked how that person or group would answer a survey question or behave under an experimental condition. Twins are typically evaluated on outcomes that depend mainly on the intrinsic attributes of the respondents. For example, a large strand of the literature scores twins on predicting responses to survey questions about relatively stable sociopolitical attitudes and values \citep{argyle2023,bisbee2024}. Another strand scores them on predicting choices in classic economics, political science, psychology, and sociology experiments \citep{aher2023,hewitt2024,horton2026}. In both strands, the same people would be expected to answer or behave similarly under different circumstances.
 
-Over the \R{primary.T} target months from \R{primary.first} to \R{primary.last}, at a horizon of two months,
-$\bar d$ is \R{primary.mean}, with a 95\% interval from \R{primary.lo} to \R{primary.hi}. As a share of the simple
-pick's avoidable loss, $\bar d$ is \R{primary.share}, with an interval from \R{primary.share.lo} to
-\R{primary.share.hi}. A positive $\bar d$ means that the twin pick's loss is the lower. The statistic is
-\R{primary.stat} with \R{primary.df} degrees of freedom, so $p = \R{primary.p}$. By the decision rule of section 7 of
-the plan, neither class is shown more accurate.
+Many outcomes that matter also depend on external conditions. For example, how people see their finances and what they plan to buy tend to move with prevailing economic and political conditions. Here, the literature also conditions twins on variables that capture relevant external conditions and evaluates them on outcomes like opinions on current events \citep{ma2025}, economic expectations and behaviors \citep{iadisernia2025,zarifhonarvar2025}, and voting behaviors \citep{jiang2026}. Among other things, a main use of such twins is forecasting, meaning predicting a value of interest, such as an election result or a reading of consumer sentiment, before it is observed. Like any new forecasting method, twins should be judged against simple models, yet few studies make this comparison, and almost none in real time (\cref{sec:related}). Real-time forecasts use only what was available when they were made: data as published at the time, models fitted only on earlier data, and language models trained only on earlier data.
 
-\Cref{tab:primary} also reports the two subperiods of section 7, to which the plan attaches no decision rule.
+In this study, we test whether LLM twins and simple models differ in accuracy when forecasting monthly answer distributions from the University of Michigan Surveys of Consumers in real time. Following \citet{giacomini2006}, we compare twins and simple models as two distinct forecasting methods, each defined by its candidate models and selection, fitting, and forecasting procedures. For the twins, we use Llama~3.1 8B Instruct \citep{llamateam2024}, and the candidate models differ in which external conditions we give them and how we calibrate them to previous survey answers. For the simple models, we use simple exponential smoothing, ridge logistic regression, gradient-boosted trees, and two-step models, and the candidate models differ in model, external conditions, and settings. For each evaluation month, we select the best candidate model from each method, fit them, and forecast. To keep these forecasts in real time, we use each month's external conditions as published by the day before its interview window opens, fit every model only on previous survey answers up to a publication lag before the month it forecasts, and use Llama~3.1, which was trained only on data from before the first evaluation month. In the primary test, we fix the lag at two months, estimate the expected difference in loss between the two methods by their mean difference across the \R{primary.T} evaluation months, and test whether it is zero with the Diebold--Mariano test \citep{diebold1995}, with fixed-smoothing asymptotics that keep the test from rejecting too often in small samples \citep{coroneo2020}. In a secondary analysis, we trace how the mean difference changes as the lag increases. We preregistered this design\footnote{\url{https://osf.io/gh42n}.} and report three findings:
+
+\begin{itemize}
+  \item \textbf{Neither method was shown more accurate} (\cref{sec:primary}). The twins' mean loss was \R{primary.rel} lower than the simple models', but the difference, \R{primary.mean} with a 95\% interval from \R{primary.lo} to \R{primary.hi}, is not distinguishable from zero. Neither method beat the naïve forecast. Both had higher mean losses, although neither difference is distinguishable from zero.
+  \item \textbf{The difference came from two months} (\cref{sec:where}). The twins' lower mean loss can be almost entirely attributed to two evaluation months, February and March 2025. Without them, the difference is \R{rest.mean}. In these two months, the twins' lead was largely due to the simple models' confounded estimate of the effect of the president's party, which led them to forecast a sharp rise in optimism, whereas optimism fell in reality. The twins, by forecasting little change, did better (\cref{fig:monthly}).
+  \item \textbf{The twins' relative accuracy rose with the publication lag, without statistical significance} (\cref{sec:curve}). The mean difference in loss has a rank correlation of \R{rho} with the lag (\R{rho.lo} to \R{rho.hi}), its slope is \R{slope} per month (\R{slope.lo} to \R{slope.hi}), and it turns positive at \R{breakeven} months (\R{breakeven.lo} to \R{breakeven.hi}). These 95\% intervals come from a block bootstrap, whose intervals tend to be too narrow in small samples. This pattern can also be almost entirely attributed to the same confound which drove the primary test's difference.
+\end{itemize}
+
+To our knowledge, this is the first comparison of LLM twins with simple models over repeated real-time forecasts, and the first to test their difference in real-time forecasting. It contributes a design for such comparisons, results in one specific setting, and directions for future research.\footnote{Code, forecasts and losses: \url{https://github.com/jerrydzj/state-dependent-twins}.}
+
+\begin{figure}[t]
+  \centering
+  \input{build/monthly.pgf}
+  \caption{Each evaluation month's loss for the twin pick, the simple model pick, and the naïve forecast at a publication lag of two months. The election line marks the first month after the election of November 2024, and the new-president line the first month under a Republican president.}
+  \label{fig:monthly}
+\end{figure}
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Outcomes that depend mainly on the respondents.} Most studies in the LLM twin literature evaluate twins on outcomes that depend mainly on the intrinsic attributes of the respondents. One strand scores twins on predicting responses to survey questions about relatively stable sociopolitical attitudes and values \citep{argyle2023,bisbee2024,cao2025,chen2026,geng2024,kim2026,suh2025,wang2026}. Another scores them on predicting choices in classic economics, political science, psychology, and sociology experiments \citep{aher2023,binz2025,hewitt2024,horton2026,kolluri2025,toubia2025}. \citet{park2026} and \citet{peng2026} score them on both. In these studies, twins can reproduce group-level patterns in survey answers \citep{argyle2023} and published experimental findings \citep{hewitt2024}. Their answers can capture too little of the differences between individuals \citep{bisbee2024,chen2026,geng2024,peng2026,wang2026} and exaggerate the differences between demographic groups \citep{chen2026} and between experimental conditions \citep{park2026}. They can become more accurate when fine-tuned on human answers \citep{binz2025,cao2025,kolluri2025,suh2025} or calibrated to them \citep{horton2026}.
+
+\paragraph{Outcomes that also depend on external conditions.} Other studies also condition twins on variables that capture relevant external conditions and evaluate them on outcomes like opinions on current events \citep{chu2023,ma2025}, economic expectations and behaviors \citep{anesti2026,chu2023,graham2026,huang2026consumer,huang2026household,iadisernia2025,lin2026,wu2025,zarifhonarvar2025}, and voting behaviors \citep{jiang2026}. In these studies, twins can track how aggregate answers change over time with external conditions \citep{graham2026,wu2025} and reproduce how people's answers respond to new information \citep{wu2025}. Their answers can capture too little of the differences between individuals \citep{anesti2026,iadisernia2025,jiang2026,lin2026,ma2025}. They can become more accurate when fine-tuned on human answers \citep{huang2026household}, combined with past human answers \citep{huang2026consumer,jiang2026}, or given respondents' own past answers in the prompt \citep{graham2026,lin2026}.
+
+Most of these studies score twins on outcomes that are commonly forecast, or on the kind of answers from which such outcomes are measured (the exception is \citealt{ma2025}, which scores twins on the problems Germans name as their country's most important). Among them, only three compare twins with simple models, and only one does so in real time. \citet{huang2026household} turn six US household surveys into 32 tasks covering consumption, income, labor, macroeconomic expectations, and housing. They prompt thirteen LLMs with households' demographics, past answers, and macroeconomic conditions to predict their answers, with the comparators being a no-change baseline and XGBoost. They find that XGBoost ranks first, ahead of every LLM, and that most LLMs beat no-change. This is not a real-time comparison, since most outcomes predate the LLMs' training cutoffs, XGBoost uses a random quarter split which lets it learn from later periods, and macroeconomic inputs use revised 2026 data. \citet{huang2026consumer} prompt GPT-4o with personas from SIPP microdata, imputed attitudes, and a ``signal field'' of macroeconomic, market, expectations-survey, and news data, and ask them questions from the Michigan survey. They aggregate the answers into a raw monthly consumer confidence index for the US, the EU27, and Japan, and forecast each month's official index as a blend of this raw estimate and the previous month's published value. They compare the blended twin forecast with twelve statistical baselines, ranging from univariate time-series models to models adding macroeconomic, market, news-sentiment, and expectations predictors, and find the blended twin forecast ranks first everywhere. This is not a real-time comparison, since most evaluation months predate GPT-4o's training cutoff, the blend weights were tuned on evaluation months, and the paper doesn't say whether it used data as first published. \citet{jiang2026} prompt GPT-4o with demographic personas to vote in the 2024 US presidential election. They blend each state's twin party shares with the party's average share in that state over the two previous elections, using a weight derived from 2020, and compare the blend with that historical average. The blend predicts 310 Republican electoral votes against 312 actual, closer than the historical average's 291, though it misses as many states. This is a real-time comparison, since GPT-4o's training cutoff, the historical results, and the tuning which fed their pre-election forecast all predate the election. This comparison covers a single election and reports no statistical test of the difference.
+
+\paragraph{Forecast evaluation.} Forecasters judge new methods against simple benchmarks, because naïve forecasts are hard to beat. For example, the random walk matched structural exchange-rate models \citep{meese1983,rossi2013}, last year's inflation matched Phillips curves \citep{atkeson2001}, and simple methods did well in the M4 competition \citep{makridakis2020}. To compare two forecasts, researchers test whether their expected losses are equal \citep{diebold1995}. \citet{giacomini2006} extend this test to forecasting methods, which are defined by their models plus their estimation procedures and windows. When the sample is small, fixed-smoothing critical values are used to account for the noise in the estimated variance \citep{coroneo2020,harvey2017}. Real-time evaluation uses data as published on each forecast date \citep{croushore2001,orphanides2002}. A model scored on outcomes it learned from looks more accurate than it is \citep{kapoor2023}, so a language model's forecasts are informative only for outcomes after its training data \citep{ludwig2026}. Even when the outcomes postdate the training cutoff, researchers can leak later information into backtests in other ways, such as through web searches or the choice of questions \citep{paleka2026}, and they can rule this out only by forecasting outcomes that have not yet occurred \citep{karger2025}.
+
+\section{Forecast design}
+\label{sec:design}
+
+\paragraph{Survey.} The University of Michigan Surveys of Consumers interview a cross-section of adults in the contiguous United States every month.\footnote{Data: Surveys of Consumers, Survey Research Center, University of Michigan, \url{https://data.sca.isr.umich.edu}. Copyright \copyright{} 1946--2026 The Regents of the University of Michigan.} Each month's interviews take place in an interview window of \R{window.min} to \R{window.max} days, which usually opens in the second half of the previous calendar month. We focus on the five questions of the Index of Consumer Sentiment, which we call items: whether the respondent's family is better or worse off financially than a year ago (\texttt{PAGO}) and will be a year from now (\texttt{PEXP}), whether the country as a whole will have good or bad times over the next year (\texttt{BUS12}) and the next five years (\texttt{BUS5}), and whether now is a good or bad time to buy major household items (\texttt{DUR}). We code each answer as favorable, middle, or unfavorable (\cref{app:coding}) and forecast each item's monthly answer distribution, which consists of the shares of the three answers among the month's respondents who answered the item, weighted with the survey weights. From January 1978 to March 2024, the survey interviewed every respondent by phone. In April, May, and June 2024, it interviewed some respondents by phone and the rest on the web. From July 2024 on, it interviewed every respondent on the web. When calculating the answer distributions, forecast or actual, we count only the web respondents.
+
+\paragraph{Inputs.} The survey's current questionnaire records 11 intrinsic attributes for every respondent: age, sex, region, marital status, the numbers of children and adults in the household, education, household income quintile, home ownership, stock ownership, and party identification. We call this set of demographic variables D. We define two sets of external conditions (\cref{app:conditions}). M is a set of macroeconomic variables, consisting of the latest value and the one-year change of inflation, the unemployment rate, real GDP growth, and the effective federal funds rate. P is a set of two political variables, namely the party of the sitting president and the party of the latest presidential election's winner. For each month, the variables in M are as published by the day before its interview window opens in the St.\ Louis Fed's archive of data vintages, and the political variables in P are as of the same day, with the election's winner counted from the day the Associated Press called the race. These combine into four input sets: D, D+M, D+P, and D+M+P.
+
+\paragraph{Loss.} The loss $L$ of a forecast of month $t$ sums, for each item, the squared errors of two cumulative shares, the favorable share $f$ and the favorable-or-middle share $1 - u$, where $u$ is the unfavorable share, and averages these sums over the five items:
+\begin{equation}
+  L = \tfrac{1}{5} \textstyle\sum_{\text{items}} \left[ (f - \hat f)^2 + (u - \hat u)^2 \right],
+\end{equation}
+where hats mark forecast shares. $L$ ranks forecasts as the ranked probability score \citep{epstein1969}, a proper scoring rule \citep{gneiting2007}, does when the score is averaged over each item's respondents, with their survey weights, and then over the items.\footnote{For a cumulative share $F$ with forecast $\hat F$, let $y_i$ be 1 if respondent $i$'s answer is counted in $F$ and 0 otherwise. With weights that sum to one, the weighted mean of $(\hat F - y_i)^2$ is $(\hat F - F)^2 + F(1 - F)$, and $F(1 - F)$ does not depend on the forecast.}
+
+\paragraph{Forecasts.} Following \citet{giacomini2006}, we compare LLM twins and simple models as two distinct forecasting methods, each defined by its candidate models and selection, fitting, and forecasting procedures. A method forecasts month $t$ on its forecast date, the day before month $t$'s interview window opens. This is done in four steps:
+\begin{enumerate}
+  \item On the forecast date, the method has access to previous survey answers up to month $t - \ell$, where $\ell$ is the publication lag. We define the validation months as the six latest months up to month $t - \ell$, from June 2024 on, or all of them if there are fewer.
+  \item For each validation month $v$, we fit every candidate model of the method on previous survey answers up to month $v - 2$ and use each to forecast the answer distributions of all five items in month $v$. This step uses a fixed lag of two months whatever $\ell$ is, since two months is the survey's lag when it publishes on schedule. The earliest validation month is therefore June 2024, whose fits use previous survey answers up to April 2024, the first month with web respondents. Every model except simple exponential smoothing forecasts a month by predicting the answer of each of its respondents from the respondent's D and the month's external conditions in its input set, if any, and averaging these predicted probabilities over the respondents who answered the item, weighted with the survey weights.
+  \item We score each candidate model by its mean loss over the validation months and pick the candidate model with the lowest score, which we call the method's pick. Exact ties go to the candidate model listed first in \cref{tab:candidates}.
+  \item We fit the pick on previous survey answers up to month $t - \ell$ and forecast month $t$ in the same way.
+\end{enumerate}
+For example, to forecast February 2025 at a lag of two months, a method scores every candidate model on July to December 2024, where for each month every candidate model is fitted on previous survey answers up to two months earlier, and fits its pick on previous survey answers up to December 2024.
+
+\paragraph{Comparison.} Evaluation months run from August 2024, picked to reliably postdate Llama~3.1's training cutoff, to September 2026, the latest month in the data release we used, and have about \R{resp.min} to \R{resp.max} web respondents each. We call the two methods' picks the twin pick and the simple model pick. For evaluation month $t$ and publication lag $\ell$, the difference in loss between the two methods' forecasts is
+\begin{equation}
+  d_t(\ell) = L^{\text{simple}}_t(\ell) - L^{\text{twin}}_t(\ell),
+\end{equation}
+where $L^{m}_t(\ell)$ is the loss of method $m$'s forecast of month $t$ at lag $\ell$, so a positive $d_t(\ell)$ means that the twin pick is the more accurate. The primary test fixes $\ell$ at two months, the survey's lag when it publishes on schedule, for all \R{primary.T} evaluation months. The secondary analysis varies $\ell$ from 1 to 12 months for the \R{curve.T} evaluation months from \R{curve.first} to \R{curve.last}. Since the first validation month is June 2024, $d_t(\ell)$ exists only from $\ell$ months after June 2024, and \R{curve.first} is the first evaluation month for which every lag from 1 to 12 has a $d_t(\ell)$.
+
+\paragraph{Real time and conditioning.} These forecasts meet the three conditions of real-time forecasts given in the introduction. First, they use each month's external conditions as published by the day before its interview window opens. Second, every model is fitted only on previous survey answers up to a publication lag before the month it forecasts. Third, Llama~3.1 was trained only on data from before the first evaluation month. Its model card and technical report \citep{llamateam2024} date its pretraining data to December 2023 but give no date for its post-training data, so we take its release on 23 July 2024 as its training cutoff. The interview window of the first evaluation month, August 2024, opened on that day. Every model except simple exponential smoothing also uses the D and survey weights of the respondents in the month it forecasts. Because these respondents are not known on the forecast date, its forecasts are conditional forecasts, which macroeconomists routinely make \citep{banbura2015,waggoner1999} and evaluate \citep{clark2017,faust2008}.
+
+\section{Methods compared}
+\label{sec:methods}
+
+\subsection{LLM twins}
+\label{sec:twins}
+
+LLM twins (\cref{app:twins}) predict each respondent's answer to an item by prompting Llama~3.1 8B Instruct with the item, the respondent's D, and the month's external conditions in the input set, if any. The system message introduces an online survey about the economy and states the respondent's D and any external conditions, and the user message gives the item's question and numbered options, worded as in the web questionnaire (\cref{app:prompt}). We drop the ``Cutting Knowledge Date'' and ``Today Date'' lines that Meta's chat template writes into the system message, so the only information the prompt gives about the month is the external conditions in the input set. The answer probabilities are the model's next-token probabilities of the option numbers, divided by their sum. We fit the twins by calibrating these probabilities $p$ with bias-corrected temperature scaling \citep{alexandari2020,guo2017}, which turns them into $\operatorname{softmax}(a \log p + b)$, with $b = (b_{\text{fav}}, 0, b_{\text{unf}})$. We estimate the parameters by weighted maximum likelihood on the web interviews of the calibration months. These are the $k$ latest of the months a twin is fitted on, counting from April 2024, the first month with web interviews, for $k$ of 1, 3, 6, or all. If fewer than $k$ such months exist, the calibration months are all of them. Twins with different $k$ can then give identical forecasts. We use two calibrations. The scaled twin estimates $a$, which sharpens or flattens the model's probabilities, and $b$, which shifts the log-odds of the favorable and unfavorable answers against the middle one. The shifted twin fixes $a = 1$ and estimates only $b$. We leave out the uncalibrated twin, with $a = 1$ and $b = 0$, because its answer distributions are far from the actual ones on these data.\footnote{An earlier study on the same survey: \url{https://osf.io/ahgkw}.} The two calibrations, four input sets, and four values of $k$ make \R{n.twin} candidate models (\cref{tab:candidates}).
+
+\subsection{Simple models}
+\label{sec:simple}
+
+\paragraph{Simple exponential smoothing.} The share of each answer to an item is a monthly time series, and standard benchmarks for forecasting a time series include simple exponential smoothing and its special case, the naïve forecast \citep{makridakis2020}. With simple exponential smoothing, we forecast each share as an exponentially weighted average of its previous values from April 2024 on, with weights that fall by a factor of $1 - \alpha$ per month back, except that April 2024 takes the weight left over. At $\alpha = 1$, this is the naïve forecast, which forecasts each share at its latest value. Simple exponential smoothing has no inputs, so its forecasts are not conditional on the respondents in the month it forecasts. We use \R{n.smooth} values of $\alpha$, from 1.0 to 0.1, which make \R{n.smooth} candidate models.
+
+\paragraph{Ridge logistic regression.} Ridge logistic regression (\cref{app:ridge}), a multinomial logit with a ridge penalty, predicts each respondent's answer from the input set, as do the simple models with which \citet{chen2026} and \citet{peng2026} compare twins. On input sets with P, we also include four products, the indicators for Republican and Democratic respondents times each of the two political variables, to let the political variables affect Republicans, Democrats, and independents differently. We fit it on previous survey answers from February 2017, when party identification became a monthly question, with an indicator for web interviews, so that it can learn how answers differ between the modes. We weight each interview by its survey weight times $0.5^{\Delta/H}$, where $\Delta$ is the interview's age in months and the half-life $H$ is 12 months, 36 months, or infinite, because the relationship between the inputs and the answers may change over time. We choose the ridge penalty for every fit by five-fold cross-validation, with whole months assigned to the folds at random. The four input sets and three half-lives make \R{n.ridge} candidate models.
+
+\paragraph{Gradient-boosted trees.} Gradient-boosted trees (\cref{app:boosting}) also predict each respondent's answer from the input set, but through sums of regression trees, which can capture interactions and nonlinear effects. We fit them on the same previous survey answers as ridge logistic regression, with the same web indicator and weights, but without the party products, because the trees can form such interactions themselves. We choose the number and size of the trees by five-fold cross-validation, with whole months assigned to the folds at random, for the first fit and every third fit after it (to save computation), and reuse the latest choice for the fits in between. The four input sets and three half-lives make \R{n.gb} candidate models.
+
+\paragraph{Two-step models.} Ridge logistic regression and gradient-boosted trees learn the effects of external conditions from interviews, but because these conditions change only from month to month, each month gives one observation of their effects, however many interviews it holds \citep{moulton1990}. Because these models count each interview as an observation, they treat these effects as better determined than they are, and with few months they can attribute to a condition whatever else differed between the months in which it took different values. Two-step models (\cref{app:twostep}), which also predict each respondent's answer, address this by first estimating a fixed effect for each month and then modeling these fixed effects with months as observations \citep{donald2007}. Step 1 is a ridge logistic regression on previous survey answers from February 2017 with three kinds of terms: the respondent's terms, which are D and, on input sets with P, the party products; a web indicator; and a fixed effect for each month. We penalize only the respondent's terms, because shrinking the fixed effects or the web indicator would bias the levels and the shift between modes. A month's fixed effects, which we call its level, shift the log-odds of the favorable and unfavorable answers against the middle one for all of that month's respondents. Step 2 predicts the level of the month being forecast in one of three ways: by simple exponential smoothing of the levels of previous web months, by a ridge regression of the level on external conditions, or as the latest level plus the change predicted by a ridge regression of monthly changes in level on changes in external conditions. A respondent's predicted probabilities are the softmax of the sum of the forecast level, the web coefficient, and the respondent's terms. We choose the penalty of step 1 for every fit by five-fold cross-validation, with each month's interviews spread across the folds, and the penalties of step 2 by five-fold cross-validation, with whole months assigned to the folds at random. The smoothing variant uses no external conditions beyond those in step 1's party products, so it runs on D and D+P only, with the \R{n.smooth} values of $\alpha$ of simple exponential smoothing, and the two regression variants run on the three input sets with external conditions, which makes \R{n.two-stage} candidate models.
 
 \begin{table}[t]
   \centering
-  \caption{The primary test over all target months, the months known before registration and the unseen months.}
+  \caption{The candidate models of the two methods: \R{n.twin} for the LLM twins and \R{n.simple} for the simple models. Calibration windows $k$ and half-lives are in months.}
+  \label{tab:candidates}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllr@{}}
+    \toprule
+    Model & Input sets & Setting & Number \\
+    \midrule
+    \multicolumn{4}{@{}l}{\emph{LLM twins}} \\
+    Shifted twin & All four & $k$: 1, 3, 6, all & \R{n.shift} \\
+    Scaled twin & All four & $k$: 1, 3, 6, all & \R{n.scale} \\
+    \addlinespace
+    \multicolumn{4}{@{}l}{\emph{Simple models}} \\
+    Simple exponential smoothing & None & $\alpha$: 1.0, 0.9, \dots, 0.1 & \R{n.smooth} \\
+    Ridge logistic regression & All four & Half-life: none, 12, 36 & \R{n.ridge} \\
+    Gradient-boosted trees & All four & Half-life: none, 12, 36 & \R{n.gb} \\
+    Two-step models & All four & Step 2: smoothing, & \R{n.two-stage} \\
+    & & regression on conditions, & \\
+    & & or latest level plus change & \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\section{Inference}
+\label{sec:inference}
+
+\paragraph{Primary test.} The primary test estimates the expected difference in loss at a publication lag of two months by $\bar d$, the mean of $d_t(2)$ over the \R{primary.T} evaluation months, and tests whether this expected difference is zero. The statistic is the Diebold--Mariano statistic, $\bar d$ over its standard error \citep{diebold1995}, with the long-run variance estimated by the Daniell-kernel average of the periodogram over the $\lfloor T^{1/3} \rfloor = 2$ lowest Fourier frequencies, where $T$ is the number of evaluation months, and compared with a $t$-distribution with 4 degrees of freedom \citep{coroneo2020}. With 16 and 32 observations two steps ahead, this test keeps its size close to nominal, whereas standard variants over-reject \citep{harvey2017}. With bounded estimation windows, differences in loss between methods, estimation error included, meet the conditions of Diebold--Mariano tests \citep{giacomini2006}; most of our candidate models are fitted on expanding windows, whose estimation error we assume does not vanish over the evaluation months. Because each method selects its candidate model using only losses from months before the month it forecasts, the test needs no correction for the search over candidate models \citep{white2000}. The test is two-sided at 5\%: the LLM twins are shown more accurate if $p < 0.05$ and $\bar d > 0$, the simple models are shown more accurate if $p < 0.05$ and $\bar d < 0$, and neither is shown more accurate otherwise. Its 95\% interval, $\bar d$ plus or minus 2.78 standard errors, gives the range of differences that the data allow. We also report the relative difference, $\bar d$ divided by the simple model pick's mean loss. We report the same quantities separately for the \R{known.T} evaluation months whose answers we had seen when we preregistered the test and for the \R{unseen.T} whose answers we had not.
+
+\paragraph{Secondary analysis.} The secondary analysis traces $\bar d(\ell)$, the mean of $d_t(\ell)$ over the \R{curve.T} evaluation months from \R{curve.first} to \R{curve.last}, for each publication lag $\ell$ from 1 to 12 months. We use three summaries to describe how $\bar d(\ell)$ changes with $\ell$: their Spearman correlation $\rho$, which gives the direction; the least-squares slope of $\bar d(\ell)$ on $\ell$, which gives the change per month of lag; and the breakeven lag, the smallest lag at which the linearly interpolated $\bar d(\ell)$ turns positive, or below 1 if it is positive at a lag of 1 month and above 12 if it is positive at none. We report a 95\% interval for each summary from a moving-block bootstrap of evaluation months that recomputes the whole curve in each draw, with blocks of 3 months and 1,000 draws \citep{kunsch1989}, although in samples this small, such intervals tend to be too narrow. We expected $\rho$ and the slope to be positive, meaning that the twins' advantage rises with the lag.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Primary test}
+\label{sec:primary}
+
+At a publication lag of two months, neither method was shown more accurate. $\bar d$ is \R{primary.mean}, with a statistic of \R{primary.stat} and $p = \R{primary.p}$ (\cref{tab:primary}). The LLM twins' mean loss was \R{primary.rel} lower than the simple models'. The 95\% interval, from \R{primary.lo} to \R{primary.hi}, is wide relative to the two mean losses of \R{primary.twin} and \R{primary.simple}, and it allows a large advantage for either method.
+
+\begin{table}[t]
+  \centering
+  \caption{The primary test over all evaluation months, the months whose answers we had seen when we preregistered the test, and the months whose answers we had not. A positive $\bar d$ means that the twin pick's loss is the lower. Intervals are 95\%.}
   \label{tab:primary}
   \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc@{}}
     \toprule
-    & All months & Known & Unseen \\
+    & All & Seen & Unseen \\
     & \R{primary.span} & \R{known.span} & \R{unseen.span} \\
     \midrule
     Months & \R{primary.T} & \R{known.T} & \R{unseen.T} \\
-    $\bar d$ & \R{primary.mean} & \R{known.mean} & \R{unseen.mean} \\
-    95\% interval & [\R{primary.lo}, \R{primary.hi}] & [\R{known.lo}, \R{known.hi}]
-      & [\R{unseen.lo}, \R{unseen.hi}] \\
     \addlinespace
-    \multicolumn{4}{@{}l}{\emph{As a share of avoidable loss}} \\
-    $\bar d$ & \R{primary.share} & \R{known.share} & \R{unseen.share} \\
-    95\% interval & [\R{primary.share.lo}, \R{primary.share.hi}]
-      & [\R{known.share.lo}, \R{known.share.hi}] & [\R{unseen.share.lo}, \R{unseen.share.hi}] \\
+    \multicolumn{4}{@{}l}{\emph{Mean loss}} \\
+    Simple model pick & \R{primary.simple} & \R{known.simple} & \R{unseen.simple} \\
+    Twin pick & \R{primary.twin} & \R{known.twin} & \R{unseen.twin} \\
+    \addlinespace
+    $\bar d$ & \R{primary.mean} & \R{known.mean} & \R{unseen.mean} \\
+    Interval & [\R{primary.lo}, \R{primary.hi}] & [\R{known.lo}, \R{known.hi}]
+      & [\R{unseen.lo}, \R{unseen.hi}] \\
+    Relative difference & \R{primary.rel} & \R{known.rel} & \R{unseen.rel} \\
     \addlinespace
     Statistic & \R{primary.stat} & \R{known.stat} & \R{unseen.stat} \\
     $\mathit{df}$ & \R{primary.df} & \R{known.df} & \R{unseen.df} \\
@@ -59,21 +161,125 @@ the plan, neither class is shown more accurate.
   \end{tabular*}
 \end{table}
 
-\section{Secondary analysis}
+\subsection{Secondary analysis}
+\label{sec:curve}
 
-Over the \R{curve.T} target months from \R{curve.first} to \R{curve.last}, $\bar d(h)$ is computed for horizons $h$
-of 1 to 12 months (\cref{fig:curve}). Its Spearman correlation with the horizon, $\rho$, is \R{rho}, with a 95\%
-interval from \R{rho.lo} to \R{rho.hi}. Its least-squares slope is \R{slope} per month of horizon, with an interval
-from \R{slope.lo} to \R{slope.hi}. Its breakeven horizon is \R{breakeven} months, with an interval from
-\R{breakeven.lo} to \R{breakeven.hi}. Section 8 of the plan attaches no decision rule to these quantities.
+The twins' relative accuracy rose with the publication lag, without statistical significance (\cref{fig:curve}). The rank correlation between the lag and $\bar d(\ell)$ is \R{rho} (\R{rho.lo} to \R{rho.hi}), close to the value of 1 that a steady rise would give. On average, each additional month of lag raises $\bar d(\ell)$ by \R{slope} (\R{slope.lo} to \R{slope.hi}). $\bar d(\ell)$ turns positive at a lag of \R{breakeven} months (\R{breakeven.lo} to \R{breakeven.hi}), beyond which the twins' mean loss is the lower. As mentioned, these 95\% intervals tend to be too narrow in samples this small.
 
 \begin{figure}[t]
   \centering
   \input{build/curve.pgf}
-  \caption{$\bar d(h)$ over the \R{curve.T} target months from \R{curve.first} to \R{curve.last}, by horizon $h$.}
+  \caption{The secondary analysis over the \R{curve.T} evaluation months from \R{curve.first} to \R{curve.last}. A positive value means that the twin pick's loss is the lower. The band comes from the bootstrap of the secondary analysis.}
   \label{fig:curve}
 \end{figure}
 
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Where the difference came from}
+\label{sec:where}
+
+The LLM twins' lower mean loss in the primary test can be almost entirely attributed to two evaluation months, February and March 2025. In these two months, $d_t(2)$ is largest at \R{d.feb} and \R{d.mar}. Without these two months, $\bar d$ is \R{rest.mean} versus the primary test's \R{primary.mean}.
+
+For these two months, the simple models picked a ridge logistic regression and then gradient-boosted trees, both on D+P with a 12-month half-life, fitted on previous survey answers up to December 2024 and January 2025, respectively. For February 2025, the validation months were July to December 2024. Over July to November 2024, this ridge logistic regression ranked \R{sel.rank} of the \R{n.simple} simple model candidates, but its forecast of December 2024 won it the selection. After the Republican election win in November 2024, its political variables raised its forecast of \texttt{DUR} for December 2024. This is because in its previous survey answers, a Republican election winner appears only from 2017 to 2020, years of mostly low unemployment and low inflation, when answers to \texttt{DUR} were high. Coincidentally, the actual \texttt{DUR} did rise, as respondents bought ahead of expected tariffs.\footnote{In the survey's coded reasons for this answer, more respondents in December 2024 than in November 2024 said it was a good time to buy because prices were going up or taxes were changing.} Because most other simple model candidates forecast December 2024 far worse, this one month moved it from \R{sel.rank} to first. After the inauguration in January 2025, this ridge logistic regression, now fitted on previous survey answers up to December 2024, forecast a net balance, the favorable share minus the unfavorable share averaged over the items, of \R{bal.simple} for February 2025, against \R{bal.dec} in December 2024. This forecast rise in the net balance also came from its political variables, which now included a Republican president, for the same reason as in December 2024. However, the actual net balance fell to \R{bal.feb}, as respondents grew pessimistic about the tariffs that the new administration ordered on 1 February 2025. March 2025 repeated the pattern, where its gradient-boosted trees won the selection and forecast a rise in the net balance in the same way. The twin picks were the scaled and then the shifted twin on D+P, both calibrated on the latest month. The twin picks forecast net balances close to the latest available ones. Their losses, \R{twin.feb} and \R{twin.mar}, were close to the naïve forecast's, \R{pers.feb} and \R{pers.mar}, whereas the simple model picks' were \R{simple.feb} and \R{simple.mar}.
+
+Confounding drove the simple models' selection result and forecasting performance in February and March 2025 and, consequently, the twins' lead. The models on D+P observe which party holds the presidency and which party won the latest election, but not the economy. In the previous survey answers since February 2017, the one Republican presidency came with a mostly strong economy, so the simple model picks credited the party with that economy's high answers. In December 2024, buying ahead of expected tariffs, which no input records, made this credit look accurate. After the inauguration, pessimism about the tariffs, which no input records either, made this credit fail. The twins never learn such a credit, because their calibration estimates only how to shift and scale the language model's probabilities, not how the political variables relate to answers.
+
+Note that for February 2025, if the simple models had picked the same ridge logistic regression on D+M+P, which includes the economy and is therefore less confounded, its loss would have been \R{dmp.feb}, half that of the D+P pick, although still above that of the twin pick. It ranked \R{sel.rank.dmp} in the selection. Here, confounding hurt the simple models, and selection by recent accuracy made it worse by favoring the more confounded candidate model.
+
+\subsection{The naïve forecast}
+\label{sec:naive}
+
+Neither method beat the naïve forecast. At a publication lag of two months, both had higher mean losses, \R{primary.twin} for the twin pick and \R{primary.simple} for the simple model pick, than the naïve forecast's \R{pers.loss}, although neither difference is distinguishable from zero. Using the primary test's procedure, the naïve forecast's loss minus the twin pick's averages \R{pers.twin.mean} (\R{pers.twin.lo} to \R{pers.twin.hi}), and the naïve forecast's loss minus the simple model pick's averages \R{pers.simple.mean} (\R{pers.simple.lo} to \R{pers.simple.hi}).
+
+The simple models never picked simple exponential smoothing. In the primary test, their picks were two-step models in \R{picks.twostage} of the \R{primary.T} evaluation months, gradient-boosted trees in \R{picks.gb}, and ridge logistic regression in \R{picks.ridge}, all of them respondent-level models, like the twins. In practice, the study therefore compared two respondent-level methods. Through this comparison with the naïve forecast, we find no evidence that either method improved on forecasting each answer share by its latest value.
+
+\subsection{The publication-lag profile}
+\label{sec:lagprofile}
+
+The rise of the mean difference in loss $\bar d(\ell)$ with the publication lag $\ell$ came from the same two simple model picks that drove the primary test's difference, the ridge logistic regression on D+P with a 12-month half-life selected from and fitted on previous survey answers up to December 2024 and the gradient-boosted trees on D+P with a 12-month half-life selected from and fitted on previous survey answers up to January 2025. At lag $\ell$, the simple models forecast month $t$ with their pick selected from and fitted on previous survey answers up to month $t - \ell$. Since the evaluation months of the secondary analysis are \R{curve.first} to \R{curve.last}, the confounded forecasts of the December 2024 and January 2025 picks enter only at lags of five months or more. When we leave out, at each lag, the months that these two picks forecast, $\bar d(\ell)$ is negative at every lag, from \R{without.min} to \R{without.max} (\cref{fig:curve}, dashed).
+
+Although one episode cannot establish a pattern, it suggests why longer lags may favor the twins. For June 2025, the first evaluation month of the secondary analysis, the simple models' forecast at a lag of two months came from their pick selected from and fitted on previous survey answers up to April 2025, a two-step model selected and fitted after February's miss. At lags of five and six months, the forecast came from the gradient-boosted trees and the ridge logistic regression, both selected and fitted before that miss. Since the twins may gain by avoiding the confounds which the simple models learn, a longer publication lag can favor the twins by delaying the recent answers through which selection and fitting correct those confounds.
+
+\subsection{Power}
+\label{sec:power}
+
+A power analysis \citep{card2020,miller2024} shows what comparisons like this one need. With the standard error observed here, the primary test detects a true difference with 80\% probability if it is at least \R{mde}, \R{mde.rel} of the simple model pick's mean loss. To detect a difference of a quarter of that mean loss, which is roughly the relative difference observed here, with 80\% probability, the test would need about \R{needed.quarter} evaluation months at the estimated long-run variance.
+
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{itemize}
+  \item \textbf{What was known at preregistration.} We preregistered the design after seeing the answers of the first \R{known.T} evaluation months, the published answer distributions of \texttt{PAGO} for the other \R{unseen.T}, and about \R{seen.share} of the forecasts the analyses use, which came from an earlier study and the checks the plan discloses.
+  \item \textbf{Departures from the plan.} The data release we used codes the number of adults as 7 in three web interviews of August to October 2024, a value that the survey's codebook does not define and that the data cleaning frozen with the plan rejected. The survey records five or more adults as 5, and its revision log says that these three values were revised ``to correctly reflect internal topcoding'', so we read them as 5. Instead of expressing the interval as a fraction of the simple model pick's avoidable loss (its mean loss above a floor from sampling noise), as the plan specifies, we report the relative difference.
+  \item \textbf{Survey revisions.} We take the survey answers from one data release rather than from those available on each forecast date, so they include later corrections. Unlike revisions of macroeconomic data, which incorporate source data that arrive later, these corrections fix errors in recording and processing the answers, such as typographical and coding errors and respondents later deemed ineligible.
+  \item \textbf{Publication timing.} The primary test's publication lag of two months follows the survey's release schedule, but in 2025 and 2026 the survey sometimes published its microdata later than that.
+  \item \textbf{Scope.} We study one open-weight 8B model, one prompt, and one survey, scored on the answer distributions of all respondents rather than of subgroups.
+\end{itemize}
+
+\section{Conclusion}
+
+In real-time forecasting of monthly answer distributions from the University of Michigan Surveys of Consumers, neither LLM twins nor simple models were shown more accurate at a publication lag of two months, although the twins' mean loss was \R{primary.rel} lower. Neither method beat the naïve forecast. The twins' relative accuracy rose with the lag, without statistical significance. Both the twins' lower mean loss and the rise in their relative accuracy can be almost entirely attributed to two simple model picks, selected from and fitted on previous survey answers up to December 2024 and January 2025, which applied a confounded estimate of the effect of the president's party. With the standard error observed here, the primary test detects a true difference with 80\% probability if it is at least \R{mde}, \R{mde.rel} of the simple model pick's mean loss.
+
+We see three directions for future research. First, studies of how the two methods' relative accuracy changes with the publication lag could test whether longer lags favor the twins beyond one episode. Second, comparisons of improved versions of both methods could show how much their relative accuracy depends on the choices made here. Bigger input sets could help both methods, by reducing the simple models' confounding and by giving the twins more information. Other selection procedures could make the simple models' picks depend less on a single coincidental month, such as December 2024. Larger and newer language models could make the twins more accurate. Third, tests with more observations would have more power to detect a difference between the two methods.
+
 \bibliography{refs}
+
+\appendix
+
+\section{Technical decisions}
+\label{app:technical}
+
+This appendix records the analytical decisions that affect our results and that the main text does not state in full. The repository\footnote{\url{https://github.com/jerrydzj/state-dependent-twins}.} records the rest, which a replication needs to reproduce our results exactly, such as the code, the language model's revision and numerical precision, and the random seeds, together with every forecast, loss, and pick. It does not hold the survey's microdata, which are licensed for research without the right to redistribute, but it says where to obtain them and identifies the release we used.
+
+\subsection{Answer coding}
+\label{app:coding}
+
+For \texttt{PAGO}, \texttt{PEXP}, and \texttt{DUR}, the answers that the survey codes 1, 3, and 5 are favorable, middle, and unfavorable. For \texttt{BUS12} and \texttt{BUS5}, the answers it codes 1 and 2 are favorable, 3 middle, and 4 and 5 unfavorable, where 2 and 4 are answers with qualifications, which only phone interviews record. We leave out ``don't know'' and missing answers item by item.
+
+\subsection{External conditions}
+\label{app:conditions}
+
+M comes from four series in the St.\ Louis Fed's archive of data vintages: the consumer price index for all urban consumers, not seasonally adjusted (\texttt{CPIAUCNS}), the unemployment rate (\texttt{UNRATE}), real GDP (\texttt{GDPC1}), and the daily effective federal funds rate (\texttt{DFF}). Inflation and real GDP growth are percent changes from a year earlier, and the one-year change of each is its difference from its value a year earlier. The unemployment rate and the federal funds rate are levels, and the one-year change of each is its difference from its latest value on or before the date one year before its latest observation. For each month, we keep each observation's latest version published by the day before the month's interview window opens, take the latest observation with a published value as the latest value, and compute the values a year earlier from the same versions.
+
+We take the window dates from the survey's release calendar and manually fix one apparent error in it. The calendar dates the opening of the November 2020 window to 23 November 2020, after that window closed. We use 27 October 2020 instead, the day after the October window closed. The party of the sitting president changes at the inaugurations of 20 January 2017, 2021, and 2025, and the party of the latest presidential election's winner changes on the days the Associated Press called the elections, 9 November 2016, 7 November 2020, and 6 November 2024.
+
+\subsection{LLM twins}
+\label{app:twins}
+
+In the prompts, we leave out any attribute that is missing for the respondent. For home ownership, we write ``you rent your home'' for the answer that the codebook of the release we used labels ``Does not own home'', following the label ``Rent'' in the codebook of an earlier release. Since the web form of \texttt{DUR} has no middle option, we offer only two options in the prompts for \texttt{DUR}.
+
+The model therefore gives no middle probability for \texttt{DUR}. We set an LLM twin's middle probability for \texttt{DUR} to the weighted middle share among the web interviews of its calibration months that answered \texttt{DUR}, and divide the rest between the favorable and unfavorable answers in the ratio of the model's probabilities, before calibrating. We constrain the scaled twin's $a$ to be nonnegative, so that calibration can flatten the model's differences between respondents but never reverse them.
+
+\subsection{Ridge logistic regression}
+\label{app:ridge}
+
+We encode each attribute in D as indicators of all its levels but one, plus an indicator for a missing answer, with age in five bands (18--34, 35--49, 50--64, 65--74, and 75 or older) and the numbers of children and adults capped at three and four. We standardize every column to weighted mean 0 and standard deviation 1 and fit a multinomial logit, with one coefficient per column and answer, that minimizes half the sum of squared coefficients, intercepts excluded, plus $C$ times the weighted log loss summed over interviews. The penalty parameter $C$ takes the 13 values from $10^{-4}$ to $10^{2}$ in steps of half an order of magnitude, or infinity, which means no penalty. In the weights, an interview's age $\Delta$ is the number of months from its month to the latest month the model is fitted on.
+
+For every fit, we choose $C$ by five-fold cross-validation over whole months, with the weights of the fit, minimizing the weighted log loss averaged over the folds. We shuffle the phone-only months and the months with web interviews separately and deal each group to the folds in turn, so that the months with web interviews spread across the folds. We hold out whole months rather than single interviews, because a model given external conditions could otherwise learn a held-out month's answers from that month's other interviews. We assign months at random rather than in time order, because all web interviews fall in the latest months, and with forward folds we would fit and validate the early folds on phone interviews only.
+
+\subsection{Gradient-boosted trees}
+\label{app:boosting}
+
+We give the trees age, education, income quintile, and the numbers of children and adults as numbers, the other attributes as categories, and the external conditions as numbers, and the trees handle missing answers themselves. Each round adds one tree per answer at a learning rate of 0.05, minimizing the weighted log loss. We choose the number of rounds, from 1 to 1,000, the maximum number of leaves per tree, 4, 8, or 16, and the minimum number of interviews per leaf, 50, 200, or 800, by the cross-validation of ridge logistic regression.
+
+\subsection{Two-step models}
+\label{app:twostep}
+
+In step 1, a respondent's log-odds of the favorable and of the unfavorable answer against the middle one are the month's level, plus the web coefficient for a web interview, plus the respondent's terms. These terms are the columns of ridge logistic regression for D and, on input sets with P, the party products, each standardized as in ridge logistic regression and with one coefficient per log-odds. We weight each interview by its survey weight alone and fit step 1 by minimizing the weighted negative log-likelihood plus the sum of squared coefficients of the respondent's terms divided by $2C$, with $C$ on the grid of ridge logistic regression.
+
+We choose this $C$ by five-fold cross-validation over interviews rather than whole months, because a month held out of a fit would have no level. We deal each month's interviews of each answer to the folds in turn, in random order, so that every month and answer with at least two interviews appears in every fold's fit, and minimize the weighted log loss averaged over the folds.
+
+In step 2, we forecast each of the two log-odds separately. Both ridge regressions, of the level and of its monthly change, use every month from February 2017 up to the latest month the model is fitted on, phone months included, because the web indicator makes each month's level net of the interview mode. We standardize the external conditions, or their monthly changes, on these months and fit each regression by minimizing the sum of squared errors plus $1/C$ times the sum of squared coefficients, with an unpenalized intercept. We choose $C$ from the grid of ridge logistic regression by its cross-validation over whole months, minimizing the mean squared error averaged over the folds. To forecast with the regression of monthly changes, we add to the latest level the change it predicts from the change in external conditions between the latest month and the month being forecast, leaving out its intercept so that the forecast carries no trend forward.
+
+\section{Example prompt}
+\label{app:prompt}
+
+Here, we show the prompt of the LLM twin on D+M+P for a made-up respondent and \texttt{PEXP} in February 2025, with the external conditions as published by the day before that month's interview window opened. We quote the question and options from the web questionnaire of the Surveys of Consumers, Survey Research Center, University of Michigan.
+
+\begin{quote}
+  \small\ttfamily\raggedright
+  \input{build/prompt.tex}
+\end{quote}
 
 \end{document}

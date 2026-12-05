@@ -1,24 +1,584 @@
-% Each entry comes from its DOI (curl -LH "Accept: application/x-bibtex" https://doi.org/<doi>) or its arXiv record,
-% trimmed to the fields the style prints.
+% Each entry cites the latest, most canonical version of the work that could be read in full, as recorded in the
+% project's annotated bibliography; if no version could be read in full, the latest, most canonical version. Title,
+% year, venue and identifier are copied from the annotated bibliography. The style (ACL) sets titles in sentence case,
+% so braces keep the capitals of acronyms, proper nouns and a subtitle's first word after "?". Authors match the
+% annotated bibliography; full given names and the names it abbreviates to "et al." come from the DOI or arXiv record,
+% and the style prints the first 19 names of a longer list and the number of the rest. Fields are trimmed to those the
+% style prints.
+
+@inproceedings{aher2023,
+  author        = {Aher, Gati and Arriaga, Rosa I. and Kalai, Adam Tauman},
+  title         = {Using Large Language Models to Simulate Multiple Humans and Replicate Human Subject Studies},
+  booktitle     = {Proceedings of the 40th International Conference on Machine Learning},
+  series        = {Proceedings of Machine Learning Research},
+  volume        = {202},
+  year          = {2023},
+  pages         = {337--371},
+  url           = {https://proceedings.mlr.press/v202/aher23a.html},
+}
+
+@inproceedings{alexandari2020,
+  author        = {Alexandari, Amr M. and Kundaje, Anshul and Shrikumar, Avanti},
+  title         = {Maximum Likelihood with Bias-Corrected Calibration is Hard-To-Beat at Label Shift Adaptation},
+  booktitle     = {Proceedings of the 37th International Conference on Machine Learning},
+  series        = {Proceedings of Machine Learning Research},
+  volume        = {119},
+  year          = {2020},
+  pages         = {222--232},
+  url           = {https://proceedings.mlr.press/v119/alexandari20a.html},
+}
+
+@techreport{anesti2026,
+  author        = {Anesti, Nikoleta and Hill, Edward and Joseph, Andreas},
+  title         = {Inflation attitudes of large language models},
+  institution   = {Bank of England},
+  type          = {Staff Working Paper},
+  number        = {1,190},
+  year          = {2026},
+  url           = {https://www.bankofengland.co.uk/working-paper/2026/inflation-attitudes-of-large-language-models},
+}
+
+@article{argyle2023,
+  author        = {Argyle, Lisa P. and Busby, Ethan C. and Fulda, Nancy and Gubler, Joshua R. and Rytting, Christopher
+                   and Wingate, David},
+  title         = {Out of One, Many: Using Language Models to Simulate Human Samples},
+  journal       = {Political Analysis},
+  year          = {2023},
+  volume        = {31},
+  number        = {3},
+  pages         = {337--351},
+  doi           = {10.1017/pan.2023.2},
+}
+
+@article{atkeson2001,
+  author        = {Atkeson, Andrew and Ohanian, Lee E.},
+  title         = {Are {Phillips} Curves Useful for Forecasting Inflation?},
+  journal       = {Federal Reserve Bank of Minneapolis Quarterly Review},
+  year          = {2001},
+  volume        = {25},
+  number        = {1},
+  pages         = {2--11},
+  doi           = {10.21034/qr.2511},
+}
+
+@article{banbura2015,
+  author        = {Ba{\'n}bura, Marta and Giannone, Domenico and Lenza, Michele},
+  title         = {Conditional forecasts and scenario analysis with vector autoregressions for large cross-sections},
+  journal       = {International Journal of Forecasting},
+  year          = {2015},
+  volume        = {31},
+  number        = {3},
+  pages         = {739--756},
+  doi           = {10.1016/j.ijforecast.2014.08.013},
+}
+
+@article{binz2025,
+  author        = {Binz, Marcel and Akata, Elif and Bethge, Matthias and Br{\"a}ndle, Franziska and Callaway, Fred and
+                   Coda-Forno, Julian and Dayan, Peter and Demircan, Can and Eckstein, Maria K. and
+                   {\'E}lt{\H{e}}t{\H{o}}, No{\'e}mi and Griffiths, Thomas L. and Haridi, Susanne and Jagadish, Akshay K.
+                   and Ji-An, Li and Kipnis, Alexander and Kumar, Sreejan and Ludwig, Tobias and Mathony, Marvin and
+                   Mattar, Marcelo and Modirshanechi, Alireza and Nath, Surabhi S. and Peterson, Joshua C. and Rmus,
+                   Milena and Russek, Evan M. and Saanum, Tankred and Schubert, Johannes A. and Schulze Buschoff, Luca M.
+                   and Singhi, Nishad and Sui, Xin and Thalmann, Mirko and Theis, Fabian J. and Truong, Vuong and
+                   Udandarao, Vishaal and Voudouris, Konstantinos and Wilson, Robert and Witte, Kristin and Wu, Shuchen
+                   and Wulff, Dirk U. and Xiong, Huadong and Schulz, Eric},
+  title         = {A foundation model to predict and capture human cognition},
+  journal       = {Nature},
+  year          = {2025},
+  volume        = {644},
+  number        = {8078},
+  pages         = {1002--1009},
+  doi           = {10.1038/s41586-025-09215-4},
+}
+
+@article{bisbee2024,
+  author        = {Bisbee, James and Clinton, Joshua D. and Dorff, Cassy and Kenkel, Brenton and Larson, Jennifer M.},
+  title         = {Synthetic Replacements for Human Survey Data? {The} Perils of Large Language Models},
+  journal       = {Political Analysis},
+  year          = {2024},
+  volume        = {32},
+  number        = {4},
+  pages         = {401--416},
+  doi           = {10.1017/pan.2024.5},
+}
+
+@inproceedings{cao2025,
+  author        = {Cao, Yong and Liu, Haijiang and Arora, Arnav and Augenstein, Isabelle and R{\"o}ttger, Paul and
+                   Hershcovich, Daniel},
+  title         = {Specializing Large Language Models to Simulate Survey Response Distributions for Global Populations},
+  booktitle     = {Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for
+                   Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)},
+  year          = {2025},
+  pages         = {3141--3154},
+  doi           = {10.18653/v1/2025.naacl-long.162},
+}
+
+@inproceedings{card2020,
+  author        = {Card, Dallas and Henderson, Peter and Khandelwal, Urvashi and Jia, Robin and Mahowald, Kyle and
+                   Jurafsky, Dan},
+  title         = {With Little Power Comes Great Responsibility},
+  booktitle     = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year          = {2020},
+  pages         = {9263--9274},
+  doi           = {10.18653/v1/2020.emnlp-main.745},
+}
+
+@misc{chen2026,
+  author        = {Chen, Zihan and Zhu, Di and Zheng, Lei Nico},
+  title         = {When Synthetic Users Fail: A Cross-Domain Benchmark of {LLM}-Simulated Human Survey Responses},
+  year          = {2026},
+  eprint        = {2607.26348v2},
+  archivePrefix = {arXiv},
+}
+
+@misc{chu2023,
+  author        = {Chu, Eric and Andreas, Jacob and Ansolabehere, Stephen and Roy, Deb},
+  title         = {Language models trained on media diets can predict public opinion},
+  year          = {2023},
+  eprint        = {2303.16779v1},
+  archivePrefix = {arXiv},
+}
+
+@article{clark2017,
+  author        = {Clark, Todd E. and McCracken, Michael W.},
+  title         = {Tests of Predictive Ability for Vector Autoregressions Used for Conditional Forecasting},
+  journal       = {Journal of Applied Econometrics},
+  year          = {2017},
+  volume        = {32},
+  number        = {3},
+  pages         = {533--553},
+  doi           = {10.1002/jae.2529},
+}
 
 @article{coroneo2020,
-  author  = {Coroneo, Laura and Iacone, Fabrizio},
-  title   = {Comparing predictive accuracy in small samples using fixed-smoothing asymptotics},
-  journal = {Journal of Applied Econometrics},
-  year    = {2020},
-  volume  = {35},
-  number  = {4},
-  pages   = {391--409},
-  doi     = {10.1002/jae.2756},
+  author        = {Coroneo, Laura and Iacone, Fabrizio},
+  title         = {Comparing predictive accuracy in small samples using fixed-smoothing asymptotics},
+  journal       = {Journal of Applied Econometrics},
+  year          = {2020},
+  volume        = {35},
+  number        = {4},
+  pages         = {391--409},
+  doi           = {10.1002/jae.2756},
+}
+
+@article{croushore2001,
+  author        = {Croushore, Dean and Stark, Tom},
+  title         = {A real-time data set for macroeconomists},
+  journal       = {Journal of Econometrics},
+  year          = {2001},
+  volume        = {105},
+  number        = {1},
+  pages         = {111--130},
+  doi           = {10.1016/S0304-4076(01)00072-0},
 }
 
 @article{diebold1995,
-  author  = {Diebold, Francis X. and Mariano, Roberto S.},
-  title   = {Comparing predictive accuracy},
-  journal = {Journal of Business \& Economic Statistics},
-  year    = {1995},
-  volume  = {13},
-  number  = {3},
-  pages   = {253--263},
-  doi     = {10.1080/07350015.1995.10524599},
+  author        = {Diebold, Francis X. and Mariano, Roberto S.},
+  title         = {Comparing Predictive Accuracy},
+  journal       = {Journal of Business \& Economic Statistics},
+  year          = {1995},
+  volume        = {13},
+  number        = {3},
+  pages         = {253--263},
+  doi           = {10.1080/07350015.1995.10524599},
+}
+
+@article{donald2007,
+  author        = {Donald, Stephen G. and Lang, Kevin},
+  title         = {Inference with Difference-in-Differences and Other Panel Data},
+  journal       = {The Review of Economics and Statistics},
+  year          = {2007},
+  volume        = {89},
+  number        = {2},
+  pages         = {221--233},
+  doi           = {10.1162/rest.89.2.221},
+}
+
+@article{epstein1969,
+  author        = {Epstein, Edward S.},
+  title         = {A Scoring System for Probability Forecasts of Ranked Categories},
+  journal       = {Journal of Applied Meteorology},
+  year          = {1969},
+  volume        = {8},
+  number        = {6},
+  pages         = {985--987},
+  doi           = {10.1175/1520-0450(1969)008<0985:ASSFPF>2.0.CO;2},
+}
+
+@article{faust2008,
+  author        = {Faust, Jon and Wright, Jonathan H.},
+  title         = {Efficient forecast tests for conditional policy forecasts},
+  journal       = {Journal of Econometrics},
+  year          = {2008},
+  volume        = {146},
+  number        = {2},
+  pages         = {293--303},
+  doi           = {10.1016/j.jeconom.2008.08.024},
+}
+
+@misc{geng2024,
+  author        = {Geng, Mingmeng and He, Sihong and Trotta, Roberto},
+  title         = {Are Large Language Models Chameleons? {An} Attempt to Simulate Social Surveys},
+  year          = {2024},
+  eprint        = {2405.19323v2},
+  archivePrefix = {arXiv},
+}
+
+@article{giacomini2006,
+  author        = {Giacomini, Raffaella and White, Halbert},
+  title         = {Tests of Conditional Predictive Ability},
+  journal       = {Econometrica},
+  year          = {2006},
+  volume        = {74},
+  number        = {6},
+  pages         = {1545--1578},
+  doi           = {10.1111/j.1468-0262.2006.00718.x},
+}
+
+@article{gneiting2007,
+  author        = {Gneiting, Tilmann and Raftery, Adrian E.},
+  title         = {Strictly Proper Scoring Rules, Prediction, and Estimation},
+  journal       = {Journal of the American Statistical Association},
+  year          = {2007},
+  volume        = {102},
+  number        = {477},
+  pages         = {359--378},
+  doi           = {10.1198/016214506000001437},
+}
+
+@misc{graham2026,
+  author        = {Graham, John R. and Harvey, Campbell R. and Jha, Manish},
+  title         = {{CFOs} Meet {LLMs}},
+  year          = {2026},
+  eprint        = {2606.13812v3},
+  archivePrefix = {arXiv},
+}
+
+@inproceedings{guo2017,
+  author        = {Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger, Kilian Q.},
+  title         = {On Calibration of Modern Neural Networks},
+  booktitle     = {Proceedings of the 34th International Conference on Machine Learning},
+  series        = {Proceedings of Machine Learning Research},
+  volume        = {70},
+  year          = {2017},
+  pages         = {1321--1330},
+  url           = {https://proceedings.mlr.press/v70/guo17a.html},
+}
+
+@article{harvey2017,
+  author        = {Harvey, David I. and Leybourne, Stephen J. and Whitehouse, Emily J.},
+  title         = {Forecast evaluation tests and negative long-run variance estimates in small samples},
+  journal       = {International Journal of Forecasting},
+  year          = {2017},
+  volume        = {33},
+  number        = {4},
+  pages         = {833--847},
+  doi           = {10.1016/j.ijforecast.2017.05.001},
+}
+
+@misc{hewitt2024,
+  author        = {Hewitt, Luke and Ashokkumar, Ashwini and Ghezae, Isaias and Willer, Robb},
+  title         = {Predicting Results of Social Science Experiments Using Large Language Models},
+  note          = {Working paper},
+  year          = {2024},
+  url           = {https://ai4pb.stanford.edu/projects/predicting-results-of-social-science-experiments-using-large-language-models},
+}
+
+@misc{horton2026,
+  author        = {Horton, John J. and Filippas, Apostolos and Manning, Benjamin S.},
+  title         = {Large Language Models as Simulated Economic Agents: What Can We Learn from {Homo} Silicus?},
+  year          = {2026},
+  eprint        = {2301.07543v2},
+  archivePrefix = {arXiv},
+}
+
+@misc{huang2026consumer,
+  author        = {Huang, Yixu and Yin, Yunlu and Lin, Jiayu and Zhang, Xinnong and Wang, Jia and Wang, Siyuan and
+                   Huang, Xuanjing and Jin, Liyin and Wei, Zhongyu},
+  title         = {Uncovering Salience-Driven Dynamics in Consumer Confidence with Generative Social Simulation},
+  year          = {2026},
+  eprint        = {2606.30395v1},
+  archivePrefix = {arXiv},
+}
+
+@misc{huang2026household,
+  author        = {Huang, Jin and Ferreras Garrucho, Diego and Xie, Yutong and Yuan, Walter M. and Mei, Qiaozhu and
+                   Lian, Chen and Hazell, Jonathon},
+  title         = {{HouseholdBench}: Evaluating Large Language Models as Predictors of Household Economic Behavior},
+  year          = {2026},
+  eprint        = {2610.07563v1},
+  archivePrefix = {arXiv},
+}
+
+@inproceedings{iadisernia2025,
+  author        = {Iadisernia, Giulia and Camassa, Carolina},
+  title         = {Prompting for Policy: Forecasting Macroeconomic Scenarios with Synthetic {LLM} Personas},
+  booktitle     = {Proceedings of the 6th ACM International Conference on AI in Finance},
+  year          = {2025},
+  pages         = {335--343},
+  doi           = {10.1145/3768292.3770385},
+}
+
+@misc{jiang2026,
+  author        = {Jiang, Shapeng and Wei, Lijia and Zhang, Chen},
+  title         = {{Matching-LLM}: Historically Anchored Synthetic Prediction of Public Opinion and Elections},
+  year          = {2026},
+  eprint        = {2411.01582v4},
+  archivePrefix = {arXiv},
+}
+
+@article{kapoor2023,
+  author        = {Kapoor, Sayash and Narayanan, Arvind},
+  title         = {Leakage and the reproducibility crisis in machine-learning-based science},
+  journal       = {Patterns},
+  year          = {2023},
+  volume        = {4},
+  number        = {9},
+  pages         = {100804},
+  doi           = {10.1016/j.patter.2023.100804},
+}
+
+@inproceedings{karger2025,
+  author        = {Karger, Ezra and Bastani, Houtan and Chen, Yueh-Han and Jacobs, Zachary and Halawi, Danny and Zhang,
+                   Fred and Tetlock, Philip E.},
+  title         = {{ForecastBench}: A Dynamic Benchmark of {AI} Forecasting Capabilities},
+  booktitle     = {International Conference on Learning Representations},
+  year          = {2025},
+  pages         = {93943--93980},
+  url           = {https://proceedings.iclr.cc/paper_files/paper/2025/hash/ea74e45a229dac70b5b63b28d8934db6-Abstract-Conference.html},
+}
+
+@misc{kim2026,
+  author        = {Kim, Junsol and Lee, Byungkyu},
+  title         = {{AI}-Augmented Surveys: Leveraging Large Language Models and Surveys for Opinion Prediction},
+  year          = {2026},
+  eprint        = {2305.09620v4},
+  archivePrefix = {arXiv},
+}
+
+@inproceedings{kolluri2025,
+  author        = {Kolluri, Akaash and Wu, Shengguang and Park, Joon Sung and Bernstein, Michael S.},
+  title         = {Finetuning {LLMs} for Human Behavior Prediction in Social Science Experiments},
+  booktitle     = {Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing},
+  year          = {2025},
+  pages         = {30096--30111},
+  doi           = {10.18653/v1/2025.emnlp-main.1530},
+}
+
+@article{kunsch1989,
+  author        = {K{\"u}nsch, Hans R.},
+  title         = {The Jackknife and the Bootstrap for General Stationary Observations},
+  journal       = {The Annals of Statistics},
+  year          = {1989},
+  volume        = {17},
+  number        = {3},
+  pages         = {1217--1241},
+  doi           = {10.1214/aos/1176347265},
+}
+
+@misc{lin2026,
+  author        = {Lin, Jianhao and Sun, Lexuan and Yan, Yixin},
+  title         = {Simulating Macroeconomic Expectations in Survey Experiments with {LLM}-based Economic Agents},
+  year          = {2026},
+  eprint        = {2505.17648v5},
+  archivePrefix = {arXiv},
+}
+
+@misc{llamateam2024,
+  author        = {{Llama Team, AI @ Meta}},
+  title         = {The {Llama} 3 Herd of Models},
+  year          = {2024},
+  eprint        = {2407.21783v3},
+  archivePrefix = {arXiv},
+}
+
+@article{ludwig2026,
+  author        = {Ludwig, Jens and Mullainathan, Sendhil and Rambachan, Ashesh},
+  title         = {Large Language Models: An Applied Econometric Framework},
+  journal       = {Annual Review of Economics},
+  year          = {2026},
+  volume        = {18},
+  number        = {1},
+  pages         = {283--316},
+  doi           = {10.1146/annurev-economics-120925-105620},
+}
+
+@inproceedings{ma2025,
+  author        = {Ma, Bolei and Yoztyurk, Berk and Haensch, Anna-Carolina and Wang, Xinpeng and Herklotz, Markus and
+                   Kreuter, Frauke and Plank, Barbara and Assenmacher, Matthias},
+  title         = {Algorithmic Fidelity of Large Language Models in Generating Synthetic {German} Public Opinions: A
+                   Case Study},
+  booktitle     = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1:
+                   Long Papers)},
+  year          = {2025},
+  pages         = {1785--1809},
+  doi           = {10.18653/v1/2025.acl-long.90},
+}
+
+@article{makridakis2020,
+  author        = {Makridakis, Spyros and Spiliotis, Evangelos and Assimakopoulos, Vassilios},
+  title         = {The {M4} Competition: 100,000 time series and 61 forecasting methods},
+  journal       = {International Journal of Forecasting},
+  year          = {2020},
+  volume        = {36},
+  number        = {1},
+  pages         = {54--74},
+  doi           = {10.1016/j.ijforecast.2019.04.014},
+}
+
+@article{meese1983,
+  author        = {Meese, Richard A. and Rogoff, Kenneth},
+  title         = {Empirical exchange rate models of the seventies: Do they fit out of sample?},
+  journal       = {Journal of International Economics},
+  year          = {1983},
+  volume        = {14},
+  number        = {1--2},
+  pages         = {3--24},
+  doi           = {10.1016/0022-1996(83)90017-X},
+}
+
+@misc{miller2024,
+  author        = {Miller, Evan},
+  title         = {Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations},
+  year          = {2024},
+  eprint        = {2411.00640v1},
+  archivePrefix = {arXiv},
+}
+
+@article{moulton1990,
+  author        = {Moulton, Brent R.},
+  title         = {An Illustration of a Pitfall in Estimating the Effects of Aggregate Variables on Micro Units},
+  journal       = {The Review of Economics and Statistics},
+  year          = {1990},
+  volume        = {72},
+  number        = {2},
+  pages         = {334--338},
+  doi           = {10.2307/2109724},
+}
+
+@article{orphanides2002,
+  author        = {Orphanides, Athanasios and van Norden, Simon},
+  title         = {The Unreliability of Output-Gap Estimates in Real Time},
+  journal       = {The Review of Economics and Statistics},
+  year          = {2002},
+  volume        = {84},
+  number        = {4},
+  pages         = {569--583},
+  doi           = {10.1162/003465302760556422},
+}
+
+@inproceedings{paleka2026,
+  author        = {Paleka, Daniel and Goel, Shashwat and Geiping, Jonas and Tram{\`e}r, Florian},
+  title         = {Pitfalls in Evaluating Language Model Forecasters},
+  booktitle     = {International Conference on Learning Representations},
+  year          = {2026},
+  url           = {https://openreview.net/forum?id=z85kARAoyD},
+}
+
+@misc{park2026,
+  author        = {Park, Joon Sung and Zou, Carolyn Q. and Kamphorst, Jonne and Egan, Niles and Shaw, Aaron and Hill,
+                   Benjamin Mako and Cai, Carrie and Morris, Meredith Ringel and Liang, Percy and Willer, Robb and
+                   Bernstein, Michael S.},
+  title         = {{AI} Simulations Grounded in Rich Self-Reports Increase Accuracy and Reduce Distortion},
+  year          = {2026},
+  eprint        = {2411.10109v4},
+  archivePrefix = {arXiv},
+}
+
+@article{peng2026,
+  author        = {Peng, Tianyi and Brucks, Melanie and Gui, George and Merlau, Daniel J. and Fan, Grace Jiarui and
+                   Ben Sliman, Malek and Johnson, Eric J. and Althenayyan, Abdullah and Bellezza, Silvia and Donati,
+                   Dante and Fong, Hortense and Friedman, Elizabeth and Guevara, Ariana and Hussein, Mohamed and Jerath,
+                   Kinshuk and Kogut, Bruce and Kumar, Akshit and Lane, Kristen and Li, Hannah and Morwitz, Vicki and
+                   Netzer, Oded and Perkowski, Patryk and Toubia, Olivier},
+  title         = {Digital twins are funhouse mirrors: Five systematic distortions},
+  journal       = {Science Advances},
+  year          = {2026},
+  volume        = {12},
+  number        = {36},
+  pages         = {eaeh8260},
+  doi           = {10.1126/sciadv.aeh8260},
+}
+
+@article{rossi2013,
+  author        = {Rossi, Barbara},
+  title         = {Exchange Rate Predictability},
+  journal       = {Journal of Economic Literature},
+  year          = {2013},
+  volume        = {51},
+  number        = {4},
+  pages         = {1063--1119},
+  doi           = {10.1257/jel.51.4.1063},
+}
+
+@inproceedings{suh2025,
+  author        = {Suh, Joseph and Jahanparast, Erfan and Moon, Suhong and Kang, Minwoo and Chang, Serina},
+  title         = {Language Model Fine-Tuning on Scaled Survey Data for Predicting Distributions of Public Opinions},
+  booktitle     = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1:
+                   Long Papers)},
+  year          = {2025},
+  pages         = {21147--21170},
+  doi           = {10.18653/v1/2025.acl-long.1028},
+}
+
+@article{toubia2025,
+  author        = {Toubia, Olivier and Gui, George Z. and Peng, Tianyi and Merlau, Daniel J. and Li, Ang and Chen,
+                   Haozhe},
+  title         = {Database Report: {Twin-2K-500}: A Data Set for Building Digital Twins of over 2,000 People Based on
+                   Their Answers to over 500 Questions},
+  journal       = {Marketing Science},
+  year          = {2025},
+  volume        = {44},
+  number        = {6},
+  pages         = {1446--1455},
+  doi           = {10.1287/mksc.2025.0262},
+}
+
+@article{waggoner1999,
+  author        = {Waggoner, Daniel F. and Zha, Tao},
+  title         = {Conditional Forecasts in Dynamic Multivariate Models},
+  journal       = {The Review of Economics and Statistics},
+  year          = {1999},
+  volume        = {81},
+  number        = {4},
+  pages         = {639--651},
+  doi           = {10.1162/003465399558508},
+}
+
+@misc{wang2026,
+  author        = {Wang, Chuyao},
+  title         = {Silicon sampling answers with country-level assumptions, not individual attitudes: Cross-national
+                   evidence from the {European Social Survey}},
+  year          = {2026},
+  eprint        = {2609.16395v1},
+  archivePrefix = {arXiv},
+}
+
+@article{white2000,
+  author        = {White, Halbert},
+  title         = {A Reality Check for Data Snooping},
+  journal       = {Econometrica},
+  year          = {2000},
+  volume        = {68},
+  number        = {5},
+  pages         = {1097--1126},
+  doi           = {10.1111/1468-0262.00152},
+}
+
+@techreport{wu2025,
+  author        = {Wu, Jing Cynthia and Xi, Jin and Xie, Shihan},
+  title         = {{LLM} Survey Framework: Coverage, Reasoning, Dynamics, Identification},
+  institution   = {National Bureau of Economic Research},
+  type          = {NBER Working Paper},
+  number        = {34308},
+  year          = {2025},
+  doi           = {10.3386/w34308},
+}
+
+@misc{zarifhonarvar2025,
+  author        = {Zarifhonarvar, Ali},
+  title         = {Generating Inflation Expectations with Large Language Models},
+  note          = {Working paper},
+  year          = {2025},
+  url           = {https://alizarif.github.io/files/JMP.pdf},
 }
