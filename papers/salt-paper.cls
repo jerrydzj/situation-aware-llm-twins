@@ -51,6 +51,13 @@
 \RequirePackage[protrusion=true,expansion=true]{microtype}
 \frenchspacing
 
+% PDF text: the PDF holds a real space between words and a Unicode mapping for every glyph, so copied, searched and
+% extracted text reads as typed (pdfTeX otherwise only positions the words, and readers guess the spaces). Neither
+% changes what the page shows.
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinterwordspaceon
+
 % Page: US letter. The text width is the page width over the golden ratio, 379.66pt (5.25in, about 77 characters a
 % line), and the margin m, (page width - text width)/2 = 117.32pt, is the same on all four sides of what is visible:
 % beside the text, above its first line and below the page number. The page number's line starts 20.58pt below the
@@ -197,10 +204,11 @@
 \setlength\bibhang{16.18pt}
 \renewcommand\bibfont{\small}
 
-% Links: dark blue, with the PDF's title and author taken from \title and \author
+% Links: dark blue, with the PDF's title and author taken from \title and \author, and its language set to English
 \RequirePackage{xcolor}
 \PassOptionsToPackage{hyphens}{url}
 \definecolor{saltlink}{RGB}{0,62,126}
-\RequirePackage[colorlinks,linkcolor=saltlink,citecolor=saltlink,urlcolor=saltlink,pdfusetitle]{hyperref}
+\RequirePackage[colorlinks,linkcolor=saltlink,citecolor=saltlink,urlcolor=saltlink,pdfusetitle,
+  pdflang={en-US}]{hyperref}
 \urlstyle{same}
 \RequirePackage[capitalise,noabbrev]{cleveref}
