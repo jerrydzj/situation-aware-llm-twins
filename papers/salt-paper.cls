@@ -116,7 +116,8 @@
 \setlength\footnotesep{7.7pt}           % LaTeX's own: the strut of a footnote line
 \setlength{\skip\footins}{18.63pt plus 1.46pt minus 1.46pt}   % 10 + 4.08 - 2.13 to the rule, + 0.5 + 6.18 to the note
 \renewcommand\footnoterule{\kern-6.68\p@ \hrule \@height 0.5\p@ \@width 0.381966\columnwidth \kern 6.18\p@}
-\renewcommand\@makefntext[1]{\leftskip 16.18\p@ \parindent 16.18\p@ \noindent \llap{\@makefnmark\hskip 4.86\p@}#1}
+\renewcommand\@makefntext[1]{%
+  \leftskip 16.18\p@ \parindent 16.18\p@ \noindent \llap{\@textsuperscript{\normalfont\@thefnmark}\hskip 4.86\p@}#1}
 
 % Title block: the title, then the author and the version line, siblings in body type. The version line, \saltversion,
 % is the release's date, or the date and commit of a draft, which papers/render writes to build/version.tex.
@@ -129,6 +130,19 @@
     \vskip 4.86pt
     {\normalsize\saltversion\par}}
   \vskip 20.58pt plus 3.00pt minus 3.00pt}
+
+% LaTeX's \maketitle sets the title's footnotes (\thanks) in its own layout; this version keeps the layout above and
+% only marks them with symbols, as LaTeX does.
+\renewcommand\maketitle{\par
+  \begingroup
+    \renewcommand\thefootnote{\@fnsymbol\c@footnote}%
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \newpage \global\@topnum\z@ \@maketitle \thispagestyle{plain}\@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \global\let\thanks\relax \global\let\maketitle\relax \global\let\@maketitle\relax \global\let\@thanks\@empty
+  \global\let\@author\@empty \global\let\@date\@empty \global\let\@title\@empty
+  \global\let\title\relax \global\let\author\relax \global\let\date\relax \global\let\and\relax}
 
 % Abstract: as wide as the text width over the square root of the golden ratio and centered, with its heading 10pt
 % above its text and 20.58pt to what follows. One paragraph, so no indent.
