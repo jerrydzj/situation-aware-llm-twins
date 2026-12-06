@@ -15,9 +15,9 @@ legend.fontsize: 10
 
 # matplotlib's 5% padding around the data stays: it is in data units, the one gap off the ladder.
 
-# Size: the text width (360pt, 4.98in) by the text width over the golden ratio. A narrow figure is 3.08in by 1.90in.
+# Size: the text width (379.66pt, 5.25in) by the text width over the golden ratio. A narrow figure is 3.25in by 2.01in.
 # The outermost ink touches the figure's edges, so a full-width figure is flush with the text.
-figure.figsize: 4.98, 3.08
+figure.figsize: 5.25, 3.25
 figure.constrained_layout.use: True
 figure.constrained_layout.w_pad: 0
 figure.constrained_layout.h_pad: 0
@@ -37,6 +37,9 @@ lines.markersize: 4.86
 axes.spines.top: False
 axes.spines.right: False
 legend.frameon: False
+# A legend's line is a label 4.86pt from its text, and its entries are items 4.86pt apart (in units of the 10pt text)
+legend.handletextpad: 0.486
+legend.labelspacing: 0.486
 
 # Colors by meaning: C0 is the twins, C1 the simple models, C2 anything that belongs to neither, such as a difference
 # between them. Reference lines are grey 0.65 and 0.5pt.

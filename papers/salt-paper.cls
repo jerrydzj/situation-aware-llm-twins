@@ -4,17 +4,46 @@
 \ProvidesClass{salt-paper}[2026/11/23 Situation-aware LLM twins paper design]
 \LoadClass[11pt]{article}
 
-% Every gap set here is the 10pt text of tables and figures times a power of 1.272, the square root of the golden
-% ratio: 0.71, 1.15, 1.46, 1.86, 2.36, 3.00, 3.82, 4.86, 6.18, 7.86, 10, 12.72, 16.18, 20.58, 26.18. Rule weights step
-% by the golden ratio: 0.31, 0.5, 0.81. A gap between blocks may stretch or shrink by the step six below it (the gap
-% over the golden ratio cubed, about 24%), so LaTeX can balance pages; a gap within a block is fixed. Sizes of the page,
-% figures and the footnote rule are golden-ratio proportions. Font sizes and line spacing are LaTeX's own.
-% salt.mplstyle sets figures on the same ladder.
+% Two anchors set the design. The page width sets the frame: the text width is the page width over the golden ratio,
+% and every width inside it (figures, the abstract, the footnote rule) is a golden-ratio proportion of the text width.
+% The 10pt text of tables and figures sets the ladder: every gap, vertical or horizontal, is 10pt times a power of
+% 1.272, the square root of the golden ratio: 0.71, 1.15, 1.46, 1.86, 2.36, 3.00, 3.82, 4.86, 6.18, 7.86, 10, 12.72,
+% 16.18, 20.58. Rule weights step by the golden ratio: 0.31, 0.5, 0.81. Font sizes and line spacing are LaTeX's own,
+% and every vertical gap is added on top of the normal line spacing. salt.mplstyle sets figures on the same ladder.
 %
-% Vertical tokens: 20.58 separates major blocks, 16.18 the next level, 12.72 the level below, 10 sets off an inset
-% block (equation, list, footnotes), 7.86 a section heading from its text, 6.18 a smaller heading or caption from its
-% content, 4.86 items within a block, 3.00 and 1.86 fine internal spacing. Horizontal tokens: 16.18 is the one indent,
-% 10 a gap between columns, 4.86 a label from its text.
+% Vertical levels, from the outside in. Every element declares a space before it, and a heading a minimum space below
+% it; where two spaces meet, the larger wins (LaTeX's \addvspace), and space at the top of a page is dropped. Units
+% nest, and a unit's internal breaks sit one level below its own, so the levels follow the nesting: a major unit holds
+% sections, a section subsections, a subsection blocks, a block inner breaks. Below the block level, levels step by the
+% golden ratio rather than its square root, since gaps of a few points one root step apart look the same.
+%   20.58 major       title block, abstract and body from one another; text to a table or figure; the content area
+%                     to the top of the page number's line (the frame)
+%   16.18 section     above a section heading; a break inside a major unit: title to author, between two tables or
+%                     figures
+%   12.72 subsection  above a subsection heading
+%   10    block       above a headed block (\paragraph); below every heading, as a minimum; caption to its table or
+%                     figure; "Abstract" to its text; around a list, a displayed equation or the example prompt; text
+%                     to the footnote rule
+%    6.18 inner       a break inside a block: the footnote rule to the first note, between the prompt's messages; and
+%                     the reduced gap around an equation that follows a short line
+%    4.86 item        list items; around a nested list; bibliography entries; author to date; the prompt's message
+%                     label to its text
+%    3.00 fine        paragraphs within a prompt message, which have no indent
+%    0    paragraph   between paragraphs, between footnotes, and between paragraphs within a list item
+% Tables space their rows as a component, beside the levels: 1.86 from a row to the rule below it, 3.00 from a rule
+% to the row below it, 4.86 between groups of rows. LaTeX's manual skips are aliases: \smallskip 3.00, \medskip 6.18,
+% \bigskip 12.72. A gap of 10 or more may stretch or shrink by the gap over the golden ratio to the fourth (about 15%,
+% eight steps down the ladder), so LaTeX can fit pages; a smaller gap is fixed.
+%
+% Horizontal tokens, by role:
+%   16.18 indent  structure: a paragraph's first line, the text of every list level, the hanging indent of footnotes
+%                 and bibliography entries, and the example prompt's inset; a later paragraph inside a list item or a
+%                 footnote starts one more indent in
+%   10    gap     a heading or column from its neighbor: between table or array columns, a section or subsection
+%                 number from its title, a run-in heading from its text
+%    4.86 label   a label from what it marks: list labels, footnote marks, caption labels, figure axis labels, and a
+%                 legend's line from its text (salt.mplstyle)
+% Inside a figure's axes, ticks are 3.82 long and 3.82 from their labels, in both directions.
 
 % Fonts: Latin Modern, the Computer Modern of LaTeX's default look, with microtype's character protrusion and font
 % expansion. inputs.py typesets the figures' text in the same fonts.
@@ -23,11 +52,15 @@
 \RequirePackage[protrusion=true,expansion=true]{microtype}
 \frenchspacing
 
-% Page: US letter with a 360pt (5in) text width, LaTeX's article default at 11pt, for about 74 characters a line. The
-% text height is the width times the golden ratio, rounded to whole lines, and the top and bottom margins split the
-% rest 1 to the golden ratio (89:144). The page number's baseline sits 26.18pt below the text block on every page.
-% salt.mplstyle sizes figures to this text width.
-\RequirePackage[letterpaper,textwidth=360pt,textheight=582pt,heightrounded,vmarginratio=89:144,footskip=26.18pt]{geometry}
+% Page: US letter. The text width is the page width over the golden ratio, 379.66pt (5.25in, about 77 characters a
+% line), and the margin m, (page width - text width)/2 = 117.32pt, is the same on all four sides of what is visible:
+% beside the text, above its first line and below the page number. The page number's line starts 20.58pt below the
+% content area, so its baseline sits 30.10pt below it (20.58 plus the 9.52pt height of a line's strut), and the text
+% height, 530.18pt, takes the rest. It is not rounded to whole lines: the space left under the last line stays at the
+% bottom of the text, which is ragged anyway. The top margin, 114.95pt, and the text height were set so that the first
+% line's top and the page number's bottom measure m from the page's edges in the PDF. salt.mplstyle sizes figures to
+% this text width.
+\RequirePackage[letterpaper,textwidth=379.66pt,top=114.95pt,textheight=530.18pt,footskip=30.10pt]{geometry}
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=10000
@@ -37,13 +70,14 @@
 \setlength\parskip{0pt}
 
 % Manual skips
-\setlength\smallskipamount{3.00pt plus 0.71pt minus 0.71pt}
-\setlength\medskipamount{6.18pt plus 1.46pt minus 1.46pt}
-\setlength\bigskipamount{12.72pt plus 3.00pt minus 3.00pt}
+\setlength\smallskipamount{3.00pt}
+\setlength\medskipamount{6.18pt}
+\setlength\bigskipamount{12.72pt plus 1.86pt minus 1.86pt}
 \setlength\fboxsep{3.00pt}
 
-% Lists: every level indents by the one indent, with 4.86pt from a label to its text. A list is set off like an
-% equation (10pt), and items at every level, and a nested list, are 4.86pt apart.
+% Lists: every level indents by the one indent, with 4.86pt from a label to its text, and a later paragraph inside an
+% item starts one more indent in, since nothing else marks it. A list is set off as a block
+% (10pt), and items at every level, and a nested list, are 4.86pt apart.
 \setlength\leftmargini{16.18pt}
 \setlength\leftmarginii{16.18pt}
 \setlength\leftmarginiii{16.18pt}
@@ -52,49 +86,67 @@
 \setlength\leftmarginvi{16.18pt}
 \setlength\labelsep{4.86pt}
 \setlength\partopsep{0pt}
-\def\@listI{\leftmargin\leftmargini \parsep\z@ \partopsep\z@
-  \topsep 10\p@ \@plus 2.36\p@ \@minus 2.36\p@ \itemsep 4.86\p@ \@plus 1.15\p@ \@minus 1.15\p@}
-\def\@listii{\leftmargin\leftmarginii \labelwidth\leftmarginii \advance\labelwidth-\labelsep \parsep\z@ \partopsep\z@
-  \topsep 4.86\p@ \@plus 1.15\p@ \@minus 1.15\p@ \itemsep 4.86\p@ \@plus 1.15\p@ \@minus 1.15\p@}
-\def\@listiii{\leftmargin\leftmarginiii \labelwidth\leftmarginiii \advance\labelwidth-\labelsep \parsep\z@ \partopsep\z@
-  \topsep 4.86\p@ \@plus 1.15\p@ \@minus 1.15\p@ \itemsep 4.86\p@ \@plus 1.15\p@ \@minus 1.15\p@}
+\def\@listI{\leftmargin\leftmargini \listparindent 16.18\p@ \parsep\z@ \partopsep\z@
+  \topsep 10\p@ \@plus 1.46\p@ \@minus 1.46\p@ \itemsep 4.86\p@}
+\def\@listii{\leftmargin\leftmarginii \listparindent 16.18\p@
+  \labelwidth\leftmarginii \advance\labelwidth-\labelsep \parsep\z@ \partopsep\z@
+  \topsep 4.86\p@ \itemsep 4.86\p@}
+\def\@listiii{\leftmargin\leftmarginiii \listparindent 16.18\p@
+  \labelwidth\leftmarginiii \advance\labelwidth-\labelsep \parsep\z@ \partopsep\z@
+  \topsep 4.86\p@ \itemsep 4.86\p@}
 
-% Displayed equations: set off by 10pt, or none above and 6.18pt below when the line before is short. LaTeX resets
+% Displayed equations: set off by 10pt, or by 6.18pt when the line before is short. LaTeX resets
 % these and the first list level with every change of font size, so the settings are added to each size the paper uses.
 \def\salt@spacing{%
-  \abovedisplayskip 10\p@ \@plus 2.36\p@ \@minus 2.36\p@
+  \abovedisplayskip 10\p@ \@plus 1.46\p@ \@minus 1.46\p@
   \belowdisplayskip \abovedisplayskip
-  \abovedisplayshortskip \z@
-  \belowdisplayshortskip 6.18\p@ \@plus 1.46\p@ \@minus 1.46\p@
+  \abovedisplayshortskip 6.18\p@
+  \belowdisplayshortskip 6.18\p@
   \let\@listi\@listI}
 \@for\salt@size:=normalsize,small,footnotesize\do{%
   \expandafter\g@addto@macro\csname\salt@size\space\endcsname{\salt@spacing}}
 \normalsize
 
-% Footnotes: set off by 10pt, under a 0.5pt rule as long as the text width over the golden ratio squared. A footnote's
-% text starts at the one indent, with its mark right-aligned before it.
-\setlength{\skip\footins}{10pt plus 2.36pt minus 2.36pt}
-\renewcommand\footnoterule{\kern-3.00\p@ \hrule \@height 0.5\p@ \@width 0.381966\columnwidth \kern 2.36\p@}
-\renewcommand\@makefntext[1]{\parindent 16.18\p@ \noindent \hb@xt@16.18\p@{\hss\@makefnmark}#1}
+% Footnotes: a 0.5pt rule, as long as the text width over the golden ratio squared. The rule sits 10pt below where
+% the next line of text would start, taking the last line to end at the depth of a 'p' (2.13pt below its baseline,
+% against the 4.08pt of a line's strut), and the first note starts 6.18pt below the rule; notes follow one another
+% with no extra space. The rule takes no net space, as LaTeX requires, so the skip carries both gaps. Every line of a
+% note hangs at the one indent, with the mark 4.86pt before it, as a list's label; a later paragraph starts one more
+% indent in.
+\setlength\footnotesep{7.7pt}           % LaTeX's own: the strut of a footnote line
+\setlength{\skip\footins}{18.63pt plus 1.46pt minus 1.46pt}   % 10 + 4.08 - 2.13 to the rule, + 0.5 + 6.18 to the note
+\renewcommand\footnoterule{\kern-6.68\p@ \hrule \@height 0.5\p@ \@width 0.381966\columnwidth \kern 6.18\p@}
+\renewcommand\@makefntext[1]{\leftskip 16.18\p@ \parindent 16.18\p@ \noindent \llap{\@makefnmark\hskip 4.86\p@}#1}
 
-% Title block. Its last line is the version line, \saltversion, which papers/render writes to build/version.tex: the
-% release's date, or the date and commit of a draft.
+% Title block: the title, then the author and the version line, siblings in body type. The version line, \saltversion,
+% is the release's date, or the date and commit of a draft, which papers/render writes to build/version.tex.
 \InputIfFileExists{build/version.tex}{}{\newcommand\saltversion{Draft}}
 \renewcommand\@maketitle{%
   {\centering
     {\LARGE\bfseries\@title\par}
-    \vskip 12.72pt
-    {\large\@author\par}
-    \vskip 6.18pt
-    {\small\saltversion\par}}
-  \vskip 20.58pt plus 4.86pt minus 4.86pt}
+    \vskip 16.18pt
+    {\normalsize\@author\par}
+    \vskip 4.86pt
+    {\normalsize\saltversion\par}}
+  \vskip 20.58pt plus 3.00pt minus 3.00pt}
+
+% Abstract: as wide as the text width over the square root of the golden ratio and centered, with its heading 10pt
+% above its text and 20.58pt to what follows. One paragraph, so no indent.
+\renewenvironment{abstract}{%
+  \par\small
+  {\centering\bfseries\abstractname\par}
+  \vskip 10pt plus 1.46pt minus 1.46pt
+  \leftskip\dimexpr(\textwidth-\textwidth*1000/1272)/2\relax \rightskip\leftskip \noindent\ignorespaces}
+  {\par\addvspace{20.58pt plus 3.00pt minus 3.00pt}}
 
 % Headings
 \RequirePackage{titlesec}
 \titleformat{\section}{\large\bfseries}{\thesection}{10pt}{}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{10pt}{}
-\titlespacing*{\section}{0pt}{16.18pt plus 3.82pt minus 3.82pt}{7.86pt}
-\titlespacing*{\subsection}{0pt}{12.72pt plus 3.00pt minus 3.00pt}{6.18pt}
+\titlespacing*{\section}{0pt}{16.18pt plus 2.36pt minus 2.36pt}{10pt plus 1.46pt minus 1.46pt}
+\titlespacing*{\subsection}{0pt}{12.72pt plus 1.86pt minus 1.86pt}{10pt plus 1.46pt minus 1.46pt}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries}{\theparagraph}{10pt}{}       % a heading run into its paragraph
+\titlespacing*{\paragraph}{0pt}{10pt plus 1.46pt minus 1.46pt}{10pt}
 
 % Math, tables and figures. A table or figure spans the text width, or the text width over the golden ratio with a
 % caption of the same width. Its text is \small, as is its caption: above a table, below a figure.
@@ -104,7 +156,7 @@
 \RequirePackage{pgf}
 \RequirePackage{caption}
 \DeclareCaptionLabelSeparator{salt}{.\hspace{4.86pt}}
-\captionsetup{font=small,labelfont=bf,labelsep=salt,skip=6.18pt}
+\captionsetup{font=small,labelfont=bf,labelsep=salt,skip=10pt plus 1.46pt minus 1.46pt}
 \captionsetup[table]{position=top}
 \g@addto@macro\@floatboxreset{\small}   % after LaTeX resets each table and figure to \normalsize
 \setlength\tabcolsep{5pt}               % the smallest gap between columns is 10pt; full-width tables spread the rest
@@ -116,9 +168,9 @@
 \setlength\belowrulesep{3.00pt}
 \setlength\defaultaddspace{4.86pt}      % \addlinespace, between groups of rows
 \setlength\jot{3.00pt}                  % between the lines of a multi-line equation
-\setlength\floatsep{16.18pt plus 3.82pt minus 3.82pt}       % between two floats
-\setlength\textfloatsep{20.58pt plus 4.86pt minus 4.86pt}   % between a float and the text
-\setlength\intextsep{20.58pt plus 4.86pt minus 4.86pt}
+\setlength\floatsep{16.18pt plus 2.36pt minus 2.36pt}       % between two floats
+\setlength\textfloatsep{20.58pt plus 3.00pt minus 3.00pt}   % between a float and the text
+\setlength\intextsep{20.58pt plus 3.00pt minus 3.00pt}
 \setlength\@fpsep{16.18pt plus 2fil}                        % between floats on a page of floats only
 \renewcommand\topfraction{0.85}
 \renewcommand\textfraction{0.15}
@@ -127,7 +179,7 @@
 % hanging indent of the one indent.
 \RequirePackage[round,sort]{natbib}
 \bibliographystyle{acl_natbib}
-\setlength\bibsep{4.86pt plus 1.15pt minus 1.15pt}
+\setlength\bibsep{4.86pt}
 \setlength\bibhang{16.18pt}
 \renewcommand\bibfont{\small}
 

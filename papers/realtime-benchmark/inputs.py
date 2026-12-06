@@ -450,9 +450,10 @@ def prompt_tex():
 
     def block(text):
         paragraphs = text.split('\n\n')
-        return '\\par\\smallskip\n'.join('\\\\\n'.join(latex_text(line) for line in p.split('\n')) for p in paragraphs)
-    return '\n'.join([r'{\normalfont\bfseries System message}\par\smallskip', block(system), r'\par\medskip',
-                      r'{\normalfont\bfseries User message}\par\smallskip', block(user), ''])
+        return '\\par\\vskip 3.00pt\n'.join('\\\\\n'.join(latex_text(line) for line in p.split('\n')) for p in paragraphs)
+    # The prompt's levels: a message's label is 4.86pt from its text, its paragraphs 3.00pt apart, the messages 6.18pt
+    label = r'{\normalfont\bfseries %s message}\par\vskip 4.86pt'
+    return '\n'.join([label % 'System', block(system), r'\par\vskip 6.18pt', label % 'User', block(user), ''])
 
 
 def environment():
