@@ -62,7 +62,7 @@ cp build/environment.txt environment.txt
 rm -rf build/arxiv build/arxiv-check build/arxiv.tar.gz
 mkdir -p build/arxiv/build build/arxiv-check
 cp "$name.tex" "build/$name.bbl" ../salt-paper.cls ../acl_natbib.bst build/arxiv/
-cp build/numbers.tex build/version.tex build/*.pgf build/arxiv/build/
+cp build/*.tex build/*.pgf build/arxiv/build/   # every generated input: numbers, version line, prompt, figures
 tar -czf build/arxiv.tar.gz -C build/arxiv .
 tar -xzf build/arxiv.tar.gz -C build/arxiv-check
 (cd build/arxiv-check && unset TEXINPUTS BSTINPUTS BIBINPUTS \
