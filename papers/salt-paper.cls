@@ -16,10 +16,9 @@
 % nest, and a unit's internal breaks sit one level below its own, so the levels follow the nesting: a major unit holds
 % sections, a section subsections, a subsection blocks, a block inner breaks. Below the block level, levels step by the
 % golden ratio rather than its square root, since gaps of a few points one root step apart look the same.
-%   20.58 major       title block, abstract and body from one another; text to a table or figure; the content area
-%                     to the top of the page number's line (the frame)
-%   16.18 section     above a section heading; a break inside a major unit: title to author, between two tables or
-%                     figures
+%   20.58 major       title, byline, abstract and body from one another; text to a table or figure; the content
+%                     area to the top of the page number's line (the frame)
+%   16.18 section     above a section heading; a break inside a major unit: between two tables or figures
 %   12.72 subsection  above a subsection heading
 %   10    block       above a headed block (\paragraph); below every heading, as a minimum; caption to its table or
 %                     figure; "Abstract" to its text; around a list, a displayed equation or the example prompt; text
@@ -119,13 +118,14 @@
 \renewcommand\@makefntext[1]{%
   \leftskip 16.18\p@ \parindent 16.18\p@ \noindent \llap{\@textsuperscript{\normalfont\@thefnmark}\hskip 4.86\p@}#1}
 
-% Title block: the title, then the author and the version line, siblings in body type. The version line, \saltversion,
-% is the release's date, or the date and commit of a draft, which papers/render writes to build/version.tex.
+% Title block: the title, then the byline (the author and the version line, siblings in body type), each a top-level
+% part 20.58pt from the next. The version line, \saltversion, is the release's date, or the date and commit of a
+% draft, which papers/render writes to build/version.tex.
 \InputIfFileExists{build/version.tex}{}{\newcommand\saltversion{Draft}}
 \renewcommand\@maketitle{%
   {\centering
     {\LARGE\bfseries\@title\par}
-    \vskip 16.18pt
+    \vskip 20.58pt plus 3.00pt minus 3.00pt
     {\normalsize\@author\par}
     \vskip 4.86pt
     {\normalsize\saltversion\par}}
