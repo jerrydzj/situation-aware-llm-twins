@@ -41,6 +41,8 @@ legend.frameon: False
 legend.handletextpad: 0.486
 legend.labelspacing: 0.486
 
-# Colors by meaning: C0 is the twins, C1 the simple models, C2 anything that belongs to neither, such as a difference
-# between them. Reference lines are grey 0.65 and 0.5pt.
-axes.prop_cycle: cycler('color', ['2a78d6', 'eb6834', '262626'])
+# Colors by meaning, from Paul Tol's high-contrast scheme, which stays distinct in color, under color blindness and in
+# grayscale (the blue is dark, the red mid-toned): C0 (dark blue) is the twins, C1 (rose-red) the simple models, C2
+# (near-black) anything that belongs to neither, such as a difference between them. Reference lines are grey 0.65
+# and 0.5pt.
+axes.prop_cycle: cycler('color', ['004488', 'BB5566', '262626'])
