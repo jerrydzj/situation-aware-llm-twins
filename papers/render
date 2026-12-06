@@ -3,7 +3,7 @@
 #        papers/render <name> --release <YYYY-MM-DD>
 # The first form builds a draft of papers/<name>/<name>.tex in papers/<name>/build/. Its title page names the date and
 # the commit it was built from. --watch rebuilds it on every save.
-# The second form builds the release of that date from committed sources. Its title page says "This version: <date>".
+# The second form builds the release of that date from committed sources. Its title page gives that date alone.
 # It copies the PDF and environment.txt into papers/<name>/ and writes build/arxiv.tar.gz, the source to upload to
 # arXiv, after checking that the bundle compiles on its own. Rerun at the release's tag, it gives the same PDF.
 set -euo pipefail
@@ -14,7 +14,6 @@ mode=${2:-}
 shared=$(cd "$(dirname "$0")" && pwd)
 cd "$shared/$name"
 python=../../.venv/bin/python
-releases=github.com/jerrydzj/situation-aware-llm-twins/releases
 
 # The paper's uncommitted sources: changes in its folder or the shared files, and changed run outputs
 uncommitted() {
@@ -35,7 +34,7 @@ if [[ $mode == --release ]]; then
     uncommitted >&2
     exit 1
   fi
-  line="This version: $(long_date "$date"). Every version: \\href{https://$releases}{$releases}"
+  line="$(long_date "$date")"
 else
   line="Draft of $(long_date "$(date +%F)"), commit $(git rev-parse --short HEAD)"
   [[ -z $(uncommitted) ]] || line+=" with uncommitted changes"

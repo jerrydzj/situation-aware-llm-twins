@@ -86,7 +86,7 @@ application/x-bibtex" https://doi.org/<doi>`) or arXiv record, never from memory
 only releases, named by date and made when a number, claim or figure changes or a version is posted to SSRN or arXiv:
 
 1. Commit the sources and run `papers/render <name> --release <YYYY-MM-DD>` (it refuses uncommitted sources). It stamps
-   "This version: <date>", copies the PDF and `environment.txt` (exact Python, package and TeX Live versions) into the
+   the date under the author, copies the PDF and `environment.txt` (exact Python, package and TeX Live versions) into the
    paper's folder, and writes the arXiv bundle `build/arxiv.tar.gz`, checked to compile on its own.
 2. Commit those two files alone (`docs: release the <name> paper of <YYYY-MM-DD>`) and tag the commit
    `paper/<name>/<YYYY-MM-DD>` (annotated).
