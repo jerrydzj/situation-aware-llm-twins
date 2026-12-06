@@ -1,6 +1,6 @@
 \documentclass{salt-paper}
 
-\title{Comparing LLM Twins with Simple Models in Real-Time Forecasting}
+\title{Comparing LLM Twins with Simple Models in Real-Time Forecasting\thanks{Code, forecasts, and losses: \url{https://github.com/jerrydzj/situation-aware-llm-twins}.}}
 \author{Jerry Ding}
 
 \input{build/numbers}
@@ -27,7 +27,7 @@ In this study, we test whether LLM twins and simple models differ in accuracy wh
   \item \textbf{The twins' relative accuracy rose with the publication lag, without statistical significance} (\cref{sec:curve}). The mean difference in loss has a rank correlation of \R{rho} with the lag (\R{rho.lo} to \R{rho.hi}), its slope is \R{slope} per month (\R{slope.lo} to \R{slope.hi}), and it turns positive at \R{breakeven} months (\R{breakeven.lo} to \R{breakeven.hi}). These 95\% intervals come from a block bootstrap, whose intervals tend to be too narrow in small samples. This pattern can also be almost entirely attributed to the same confound which drove the primary test's difference.
 \end{itemize}
 
-To our knowledge, this is the first comparison of LLM twins with simple models over repeated real-time forecasts, and the first to test their difference in real-time forecasting. It contributes a design for such comparisons, results in one specific setting, and directions for future research.\footnote{Code, forecasts and losses: \url{https://github.com/jerrydzj/situation-aware-llm-twins}.}
+To our knowledge, this is the first comparison of LLM twins with simple models over repeated real-time forecasts, and the first to test their difference in real-time forecasting. It contributes a design for such comparisons, results in one specific setting, and directions for future research.
 
 \begin{figure}[t]
   \centering
