@@ -1,2 +1,4 @@
 # GitHub's language bar: notebooks are records of the work with saved outputs, not code
 *.ipynb linguist-documentation
+# ACL's bibliography style, used as published
+papers/acl_natbib.bst linguist-vendored
