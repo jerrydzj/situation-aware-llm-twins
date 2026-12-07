@@ -1,0 +1,38 @@
+# Values entered on SSRN for paper/realtime-benchmark/2026-12-06
+tag: paper/realtime-benchmark/2026-12-06
+commit: addaff190b84ba02cb9da7f4092f445dcd5b481c
+pdf: realtime-benchmark.pdf, as released
+submitted: 2026-12-07
+ssrn_url:   # filled in when SSRN approves the paper
+doi:        # SSRN's preprint DOI, filled in with the URL
+content_type: Preprint
+title: Comparing LLM Twins with Simple Models in Real-Time Forecasting
+abstract: the abstract of the release PDF, verbatim
+date_written: 2026-12-06
+keywords:
+  - LLM twins
+  - synthetic respondents
+  - silicon sampling
+  - large language models
+  - real-time forecasting
+  - forecast evaluation
+  - consumer sentiment
+  - Surveys of Consumers
+authors:
+  - name: Jerry Ding
+    affiliation: Independent Researcher, New York, NY, United States
+    orcid: 0009-0002-5551-4386
+    role: contact author
+classifications:
+  - "Social Sciences > Economics Research Network > Econometrics Alerts > Econometrics: Applied Econometric Modeling Alerts > Econometric Modeling: Forecasting Alert > Other Econometrics: Applied Econometric Modeling in Forecasting"
+  - "Applied Sciences > Computer Science Research Network > Artificial Intelligence Alert"
+  - "Social Sciences > Political Science Network > Political Methods Alerts > Political Methods: Computational Alert"
+  - "Social Sciences > Management Research Network > Management Operations Research Network > Forecasting Models Alert"
+  - "Social Sciences > Economics Research Network > Econometrics Alerts > Econometrics: Econometric & Statistical Methods - Special Topics Alert > Survey Methods"
+jel_codes: [C53, C52, C83, C45]
+declaration_of_interest: The author declares no competing interests.
+funder: This research received no external funding. The author paid its computing costs.
+ethics_approval: >-
+  Not applicable. The study analyzes existing, de-identified microdata from the University of Michigan Surveys of
+  Consumers, used under the survey's research license, and recruited no participants.
+license: Creative Commons Attribution (CC BY)
